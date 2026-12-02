@@ -1,0 +1,10 @@
+TAREA:
+Desarrollar un algoritmo, que permita 
+el ingreso de nombre, apellido, edad,
+sexo, peso y estatura. Debe:
+-Calcular el promedio de pesos y
+estaturas.
+-Calcular el porcentaje de hombres y
+mujeres en la muestra.
+-Mostrar el mayor y menor peso.
+-Mostrar la mayor y menor estatura.

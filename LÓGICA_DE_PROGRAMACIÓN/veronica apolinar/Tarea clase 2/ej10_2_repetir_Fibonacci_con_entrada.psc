@@ -1,0 +1,31 @@
+Algoritmo ej10_2_repetir_Fibonacci_con_entrada
+	// Declaracion de variables
+	Definir n1 Como Real
+	Definir n2 Como Real
+	Definir n Como Entero
+	Definir i Como Entero
+	Definir suma Como Real
+	// Titulo
+	Escribir 'Programa serie Fibonacci"
+	// Entrada de datos desde el mundo exterior
+	Escribir 'Ingresar el primer valor'
+	Leer n1
+	Escribir  'Ingrese el segundo valor'
+	Leer n2
+	Escribir 'Ingrese cantidad de valores en la serie'
+	Leer n
+	// Inicializar
+	i <- 3
+	suma <- 0
+	// Proceso
+	Escribir n1
+	Escribir n2
+	Repetir
+		suma <- n1 + n2
+		Escribir suma
+		n1 <- n2
+		n2 <- suma
+		i <- i+1
+	Hasta Que i > n
+	Escribir 'Fin del programa...'	
+FinAlgoritmo
