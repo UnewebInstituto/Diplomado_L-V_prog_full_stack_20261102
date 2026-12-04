@@ -1,0 +1,15 @@
+Desarrollar la función potencia, basada
+en la productoría, es decir productos 
+sucesivos. Por ejemplo:
+
+ 3 <- exponente
+2  = 2 * 2 * 2 = 8
+^
+|
+base
+
+Tomar en cuenta el elemento neutro de la multiplicación = 1
+
+Incluir en la calcultadora, desarrollada en clase
+
+NOTA: En este caso la potencia será calculada para valores enteros positivos,
