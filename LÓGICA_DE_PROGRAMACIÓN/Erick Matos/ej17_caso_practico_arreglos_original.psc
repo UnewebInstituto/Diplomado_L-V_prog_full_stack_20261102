@@ -1,3 +1,14 @@
+Funcion reporte (argNombre, argApellido, argEdad, argPeso, argEstatura, argSexo, cantidad)
+	Definir i Como Entero//variable privada
+	Escribir "Reporte de los datos ingresados: "
+	i <- 0
+	Escribir "Nombre, Apellido, Sexo, Edad, Peso, Estatura"
+	Mientras i < cantidad Hacer
+		Escribir argNombre[i],",", argApellido[i],",", argEdad[i],",", argPeso[i],",", argEstatura[i]
+		i <- i + 1
+	FinMientras
+FinFuncion
+
 Algoritmo ej17_caso_practico_arreglos
 		//Definición de arreglos
 		Dimensionar nombre[100]
@@ -111,20 +122,15 @@ Algoritmo ej17_caso_practico_arreglos
 			
 			Escribir "Porcentaje de hombres :", cntHombre/n*100, "% "
 			Escribir "Porcentaje de mujeres :", cntMujer/n*100, "% "
+			
 			//******************************************************
-			Escribir "Reporte de los datos ingresados: "
-			i <- 0
-			Escribir "Nombre, Apellido, Sexo, Edad, Peso, Estatura"
-			Mientras i < n Hacer
-				Escribir nombre[i],",", apellido[i],",", edad[i],",", peso[i],",", estatura[i]
-				i <- i + 1
-			FinMientras
+			//se define el proceso reporte, que se encargara
+			//de listar el detalle de los datos que han sido cargados
+			reporte(nombre, apellido, edad, peso, estatura, sexo, n)
+			//******************************************************
 			
 			//Ordenamiento de arreglos
-			//******************************************************
-			 //Indice para recorrido
-			//Tamaño del arreglo
-			i <- 0
+			i <- 0//Indice para recorrido
 			Mientras i < n - 1 Hacer
 				j <- 0
 				Mientras j < n - i Hacer

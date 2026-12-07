@@ -1,0 +1,21 @@
+Tarea: 
+Desarrollar el algoritmo del juego de "La Vieja",
+usando la estructura de datos matriz.
+Requerimientos:
+1-) Solicitar el nombre del jugador y símbolo
+a jugar O o X.
+2-) Cada jugador indica en qué coordenada
+va a jugar: fila y columna. Para cada turno.
+3-) Se debe verificar que la posición a jugar
+no haya sido ocupada y el símbolo (O o X),
+corresponda según el turno. Ejemplo: Si jugó
+X, nuevamente no puede repetir X, hasta que
+haya jugado O.
+4-) Debe evaluar el primero que logre 3 en 
+línea vertical, horizontal o diagonal.
+5-) Al finalizar el juego debe indicar: Hubo
+ganador o no hubo ganador. Se debe mostrar 
+el símbolo ganador y el nombre del jugador.
+
+
+
