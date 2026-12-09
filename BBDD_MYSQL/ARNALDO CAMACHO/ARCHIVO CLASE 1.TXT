@@ -1,0 +1,32 @@
+--ingreso de datos
+INSERT INTO contactos (nombre,apellido,telefono,email,direccion)
+VALUES
+('ANA','PEREZ','424242356','AP@GMAIL.COM','CHACAO');
+
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'INSERT INTO contactos (nombre,apellido,telefono,email,direccion)
+VALUES
+("ANA...' at line 4
+MariaDB [BD_ARNALDO]>
+-----------------------------
+
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM contactos' at line 1
+MariaDB [BD_ARNALDO]> SELECT nombre,apellido,email, FROM contactos;
+
+SELECT nombre,apellido,email FROM contactos;
+
+--*************************************************---------
+
+UPDATE contactos SET direccion = 'PARAISO' WHERE email = AsaP@gmail.com;
+
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '@gmail.com' at line 1
+
+*****************************************************
+MariaDB [BD_ARNALDO]> ALTER TABLE contactos ADD COLUMN telfhab varchard(40);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '(40)' at line 1
+MariaDB [BD_ARNALDO]> ALTER TABLE contactos ADD COLUMN telfhab VARCHAR(40);
+
+¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '→→
+INSERT INTO contactos1 (nombre,apellido,telefono,email,direccion)
+VALUES
+(...' at line 1
