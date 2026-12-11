@@ -1,0 +1,434 @@
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '
+  nombre varchar(80),
+  apellido varchar(80),
+  telefono varchar(40),
+  e...' at line 4
+
+Setting environment for using XAMPP for Windows.
+PC5@WIN-41SLOED7TKK c:\xampp
+# BD_Sebastian_Marrero_01; show table
+"BD_Sebastian_Marrero_01" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+
+PC5@WIN-41SLOED7TKK c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 35
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use BD_Sebastian_marrero_01
+Database changed
+MariaDB [BD_Sebastian_marrero_01]> show table
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1
+MariaDB [BD_Sebastian_marrero_01]> show tables
+    -> ;
+Empty set (0.000 sec)
+
+MariaDB [BD_Sebastian_marrero_01]> show tables;
+Empty set (0.001 sec)
+
+MariaDB [BD_Sebastian_marrero_01]> show tables;
++-----------------------------------+
+| Tables_in_bd_sebastian_marrero_01 |
++-----------------------------------+
+| contactos                         |
+| contactos1                        |
+| contactos2                        |
++-----------------------------------+
+3 rows in set (0.000 sec)
+
+MariaDB [BD_Sebastian_marrero_01]> use bd_sebastian_marrero
+Database changed
+MariaDB [bd_sebastian_marrero]> show tables;
++--------------------------------+
+| Tables_in_bd_sebastian_marrero |
++--------------------------------+
+| contactos                      |
+| contactos1                     |
+| contactos2                     |
++--------------------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [bd_sebastian_marrero]> use bd_sebastian_marrero_01
+Database changed
+MariaDB [bd_sebastian_marrero_01]> show tables;
++-----------------------------------+
+| Tables_in_bd_sebastian_marrero_01 |
++-----------------------------------+
+| contactos                         |
+| contactos1                        |
+| contactos2                        |
++-----------------------------------+
+3 rows in set (0.016 sec)
+
+MariaDB [bd_sebastian_marrero_01]> use bd_sebastian_marrero
+Database changed
+MariaDB [bd_sebastian_marrero]> show tables
+    -> show create table contactos2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'show create table contactos2' at line 2
+MariaDB [bd_sebastian_marrero]> use bd_sebastian_marrero;
+Database changed
+MariaDB [bd_sebastian_marrero]> show tables;
++--------------------------------+
+| Tables_in_bd_sebastian_marrero |
++--------------------------------+
+| contactos                      |
+| contactos1                     |
+| contactos2                     |
++--------------------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [bd_sebastian_marrero]> show create table contactos2;
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table      | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| contactos2 | CREATE TABLE `contactos2` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `cedula` varchar(10) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(120) DEFAULT NULL,
+  `direccion` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cedula` (`cedula`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.002 sec)
+
+MariaDB [bd_sebastian_marrero]> select * from contactos2;
++----+--------+---------+-----------+------------+--------------+--------------+
+| id | cedula | nombre  | apellido  | telefono   | email        | direccion    |
++----+--------+---------+-----------+------------+--------------+--------------+
+|  1 | V1234  | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V5678  | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V9012  | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V3456  | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM | LA VEGA      |
+|  6 | V2234  | SUSANA  | GASTON    | 4149234567 | SG@GMAIL.COM | SAN LUIS     |
++----+--------+---------+-----------+------------+--------------+--------------+
+5 rows in set (0.000 sec)
+
+MariaDB [bd_sebastian_marrero]> insert into conactos2(cedula,nombre,apelllido,telefono,email,direccion)
+    -> ("v9012", "ana", "vazquez", "414667788", 'av@gmail.com','Santa fe')
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '"v9012", "ana", "vazquez", "414667788", 'av@gmail.com','Santa fe')' at line 2
+MariaDB [bd_sebastian_marrero]> insert into conactos2(cedula,nombre,apelllido,telefono,email,direccion)
+    -> ("V9012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '"V9012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE')' at line 2
+MariaDB [bd_sebastian_marrero]> insert into conactos2(cedula,nombre,apelllido,telefono,email,direccion)
+    -> ("V19012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '"V19012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE')' at line 2
+MariaDB [bd_sebastian_marrero]> insert intO conactos2(cedula,nombre,apellido,telefono,email,direccion)
+    -> ("V19012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '"V19012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE')' at line 2
+MariaDB [bd_sebastian_marrero]> select * from contactos2;
++----+--------+---------+-----------+------------+--------------+--------------+
+| id | cedula | nombre  | apellido  | telefono   | email        | direccion    |
++----+--------+---------+-----------+------------+--------------+--------------+
+|  1 | V1234  | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V5678  | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V9012  | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V3456  | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM | LA VEGA      |
+|  6 | V2234  | SUSANA  | GASTON    | 4149234567 | SG@GMAIL.COM | SAN LUIS     |
++----+--------+---------+-----------+------------+--------------+--------------+
+5 rows in set (0.000 sec)
+
+MariaDB [bd_sebastian_marrero]> insert into conactos2(cedula,nombre,apellido,telefono,email,direccion)
+    -> ("V19012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '"V19012", "ANA", "VAZQUEZ", "414667788", 'AVASQUEZ@GMAIL.COM','SANTA FE')' at line 2
+MariaDB [bd_sebastian_marrero]> insert into contactos2(cedula,nombre,apellido,telefono,email,direccion) values
+    -> ("v19012","ana","vazquez","4144577854","avasquez@gmail.com","santa fe");
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [bd_sebastian_marrero]> select * from contactos2;
++----+--------+---------+-----------+------------+--------------------+--------------+
+| id | cedula | nombre  | apellido  | telefono   | email              | direccion    |
++----+--------+---------+-----------+------------+--------------------+--------------+
+|  1 | V1234  | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM       | CHACAITO     |
+|  2 | V5678  | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM       | CATIA LA MAR |
+|  3 | V9012  | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM       | GUARENAS     |
+|  4 | V3456  | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM       | LA VEGA      |
+|  6 | V2234  | SUSANA  | GASTON    | 4149234567 | SG@GMAIL.COM       | SAN LUIS     |
+|  7 | v19012 | ana     | vazquez   | 4144577854 | avasquez@gmail.com | santa fe     |
++----+--------+---------+-----------+------------+--------------------+--------------+
+6 rows in set (0.000 sec)
+
+MariaDB [bd_sebastian_marrero]>
+MariaDB [bd_sebastian_marrero]>
+MariaDB [bd_sebastian_marrero]> create table contactos3(
+    ->   id integer AUTO_INCREMENT,
+    ->   documento char(1),
+    ->   numero_ced varchar,
+    ->   nombre varchar(80),
+    ->   apellido varchar(80),
+    ->   telefono varchar(40),
+    ->   email varchar(120),
+    ->   direccion text,
+    ->   PRIMARY KEY (id),
+    ->   UNIQUE KEY (documento_ced,numero_ced),
+    ->   UNIQUE KEY (email)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '
+  nombre varchar(80),
+  apellido varchar(80),
+  telefono varchar(40),
+  e...' at line 4
+MariaDB [bd_sebastian_marrero]> create table contactos3(
+    ->   id integer AUTO_INCREMENT,
+    ->   documento_ced char(1),
+    ->   numero_ced varchar,
+    ->   nombre varchar(80),
+    ->   apellido varchar(80),
+    ->   telefono varchar(40),
+    ->   email varchar(120),
+    ->   direccion text,
+    ->   PRIMARY KEY (id),
+    ->   UNIQUE KEY (documento_ced,numero_ced),
+    ->   UNIQUE KEY (email)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '
+  nombre varchar(80),
+  apellido varchar(80),
+  telefono varchar(40),
+  e...' at line 4
+MariaDB [bd_sebastian_marrero]> create table contactos3(
+    ->   id integer AUTO_INCREMENT,
+    ->   documento_ced char(1),
+    ->   numero_ced integer,
+    ->   nombre varchar(80),
+    ->   apellido varchar(80),
+    ->   telefono varchar(40),
+    ->   email varchar(120),
+    ->   direccion text,
+    ->   PRIMARY KEY(id),
+    ->   UNIQUE KEY(documento_ced,numero_ced),
+    ->   UNIQUE KEY(email)
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [bd_sebastian_marrero]> show tables;
++--------------------------------+
+| Tables_in_bd_sebastian_marrero |
++--------------------------------+
+| contactos                      |
+| contactos1                     |
+| contactos2                     |
+| contactos3                     |
++--------------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [bd_sebastian_marrero]> INSERT INTO contactos3(documento_ced,numero_ced,nombre,apellido,telefono,email,direccion)
+    -> VALUES('V',1234,'YOLANDA','TORTOZA','04141234567','YT@GMAIL.COM','CATIA LA MAR'),
+    -> ('V',8907,'RAFAEL','MATOS','04141234568','RM@GMAIL.COM','VALLE ABAJO'),
+    -> ('V',7861,'CAROLINA','PARRA','04141234565','CP@GMAIL.COM','LOS SIMBOLOS'),
+    -> ('V',7651,'JESUS','PEREZ','04141234565','JESUSP@GMAIL.COM','LOS SIMBOLOS');
+Query OK, 4 rows affected (0.003 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sebastian_marrero]>
+MariaDB [bd_sebastian_marrero]> --VERIFICAR CONTENIDO
+MariaDB [bd_sebastian_marrero]> SELECT * FROM CONTACTOS3;
++----+---------------+------------+----------+----------+-------------+------------------+--------------+
+| id | documento_ced | numero_ced | nombre   | apellido | telefono    | email            | direccion    |
++----+---------------+------------+----------+----------+-------------+------------------+--------------+
+|  1 | V             |       1234 | YOLANDA  | TORTOZA  | 04141234567 | YT@GMAIL.COM     | CATIA LA MAR |
+|  2 | V             |       8907 | RAFAEL   | MATOS    | 04141234568 | RM@GMAIL.COM     | VALLE ABAJO  |
+|  3 | V             |       7861 | CAROLINA | PARRA    | 04141234565 | CP@GMAIL.COM     | LOS SIMBOLOS |
+|  4 | V             |       7651 | JESUS    | PEREZ    | 04141234565 | JESUSP@GMAIL.COM | LOS SIMBOLOS |
++----+---------------+------------+----------+----------+-------------+------------------+--------------+
+4 rows in set (0.000 sec)
+
+MariaDB [bd_sebastian_marrero]>
+MariaDB [bd_sebastian_marrero]> --VERIFICACIÓN DE ERROR
+MariaDB [bd_sebastian_marrero]> INSERT INTO contactos3(documento_ced,numero_ced,nombre,apellido,telefono,email,direccion)
+    -> VALUES('V',1234,'YOLANDA','TORTOZA','04141234567','YOLI@GMAIL.COM','CATIA LA MAR');
+ERROR 1062 (23000): Duplicate entry 'V-1234' for key 'documento_ced'
+MariaDB [bd_sebastian_marrero]>
+MariaDB [bd_sebastian_marrero]> REATE TABLE proveedores(
+    ->     id integer auto_increment,
+    ->     nombre varchar(80),
+    ->     direccion text,
+    ->     telefono varchar(40),
+    ->     email varchar(80),
+    ->     primary key(id),
+    ->     unique(email)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'REATE TABLE proveedores(
+    id integer auto_increment,
+    nombre varchar(80...' at line 1
+MariaDB [bd_sebastian_marrero]> CREATE TABLE productos(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2),
+    ->     primary key(id),
+    ->     foreign key(proveedor_id) references proveedores(id)
+    -> );
+ERROR 1005 (HY000): Can't create table `bd_sebastian_marrero`.`productos` (errno: 150 "Foreign key constraint is incorrectly formed")
+MariaDB [bd_sebastian_marrero]> HOW CREATE TABLE PROVEEDORES;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'HOW CREATE TABLE PROVEEDORES' at line 1
+MariaDB [bd_sebastian_marrero]> SHOW CREATE TABLE PRODUCTOS;
+ERROR 1146 (42S02): Table 'bd_sebastian_marrero.productos' doesn't exist
+MariaDB [bd_sebastian_marrero]> INSERT INTO proveedores(nombre,direccion,telefono,email) VALUES
+    -> ('General Electric','Av. Lecuna','02127786543','GeneralE@gmail.com'),
+    -> ('Whirpool','Av. Fco. de Miranda','02126815642','Whirpool1@gmail.com'),
+    -> ('Condesa','Av. San Martin','02124587216','condesainfo@gmail.com'),
+    -> ('Hyundai','Av. Romulo Gallegos','02126694527','hyundaicar@gmail.com');
+ERROR 1146 (42S02): Table 'bd_sebastian_marrero.proveedores' doesn't exist
+MariaDB [bd_sebastian_marrero]> CREATE TABLE proveedores(
+    ->     id integer auto_increment,
+    ->     nombre varchar(80),
+    ->     direccion text,
+    ->     telefono varchar(40),
+    ->     email varchar(80),
+    ->     primary key(id),
+    ->     unique(email)
+    -> );
+Query OK, 0 rows affected (0.006 sec)
+
+MariaDB [bd_sebastian_marrero]> INSERT INTO proveedores(nombre,direccion,telefono,email) VALUES
+    -> ('General Electric','Av. Lecuna','02127786543','GeneralE@gmail.com'),
+    -> ('Whirpool','Av. Fco. de Miranda','02126815642','Whirpool1@gmail.com'),
+    -> ('Condesa','Av. San Martin','02124587216','condesainfo@gmail.com'),
+    -> ('Hyundai','Av. Romulo Gallegos','02126694527','hyundaicar@gmail.com');
+Query OK, 4 rows affected (0.002 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sebastian_marrero]> SHOW CREATE TABLE PRODUCTOS;
+ERROR 1146 (42S02): Table 'bd_sebastian_marrero.productos' doesn't exist
+MariaDB [bd_sebastian_marrero]> CREATE TABLE productos(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2),
+    ->     primary key(id),
+    ->     foreign key(proveedor_id) references proveedores(id)
+    -> );
+Query OK, 0 rows affected (0.050 sec)
+
+MariaDB [bd_sebastian_marrero]> SHOW CREATE TABLE PRODUCTOS;
++-----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table     | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                            |
++-----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| PRODUCTOS | CREATE TABLE `productos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `proveedor_id` int(11) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `existencia` int(11) DEFAULT NULL,
+  `precio` decimal(13,2) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `proveedor_id` (`proveedor_id`),
+  CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++-----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [bd_sebastian_marrero]> INSERT INTO productos(proveedor_id,nombre,existencia,precio) VALUES
+    -> (1,'NEVERA',6,550.75),
+    -> (1,'COCINA',12,320.50),
+    -> (1,'LAVADORA',3,800.25),
+    -> (1,'SECADORA',4,500.00),
+    -> (2,'AIRE ACONDICIONADO',9,450.50),
+    -> (2,'LAVADORA',8,780.00),
+    -> (2,'NEVERA',3,700.00),
+    -> (2,'COCINA',8,420.50),
+    -> (3,'HORNO ELECTRICO',6,490.50),
+    -> (3,'HORNO A GAS',3,300.75),
+    -> (3,'MICROONDAS',6,200.75),
+    -> (3,'AIRE ACONDICIONADO',6,600.00),
+    -> (4,'LAVADORA/SECADORA',3,1500.00),
+    -> (4,'COCINA ELECTRICA',12,370.00),
+    -> (4,'NEVERA'8,450.00),
+    -> (4,'MICROONDAS',12,320.00);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '8,450.00),
+(4,'MICROONDAS',12,320.00)' at line 16
+MariaDB [bd_sebastian_marrero]> INSERT INTO productos(proveedor_id,nombre,existencia,precio) VALUES
+    -> (1,'NEVERA',6,550.75),
+    -> (1,'COCINA',12,320.50),
+    -> (1,'LAVADORA',3,800.25),
+    -> (1,'SECADORA',4,500.00),
+    -> (2,'AIRE ACONDICIONADO',9,450.50),
+    -> (2,'LAVADORA',8,780.00),
+    -> (2,'NEVERA',3,700.00),
+    -> (2,'COCINA',8,420.50),
+    -> (3,'HORNO ELECTRICO',6,490.50),
+    -> (3,'HORNO A GAS',3,300.75),
+    -> (3,'MICROONDAS',6,200.75),
+    -> (3,'AIRE ACONDICIONADO',6,600.00),
+    -> (4,'LAVADORA/SECADORA',3,1500.00),
+    -> (4,'COCINA ELECTRICA',12,370.00),
+    -> (4,'NEVERA',8,450.00),
+    -> (4,'MICROONDAS',12,320.00);
+Query OK, 16 rows affected (0.003 sec)
+Records: 16  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sebastian_marrero]> update proveedores set id = 11 where id = 1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_sebastian_marrero`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_sebastian_marrero]> select * from productos;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.50 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+|  9 |            3 | HORNO ELECTRICO    |          6 |  490.50 |
+| 10 |            3 | HORNO A GAS        |          3 |  300.75 |
+| 11 |            3 | MICROONDAS         |          6 |  200.75 |
+| 12 |            3 | AIRE ACONDICIONADO |          6 |  600.00 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICROONDAS         |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+16 rows in set (0.000 sec)
+
+MariaDB [bd_sebastian_marrero]>
+MariaDB [bd_sebastian_marrero]> delete from productos were proveedor_id == 3
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'were proveedor_id == 3' at line 1
+MariaDB [bd_sebastian_marrero]> delete from productos where proveedor_id == 3;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '= 3' at line 1
+MariaDB [bd_sebastian_marrero]> select proveedores.nombre,
+    -> proveedores.email,
+    -> productos.nombre,
+    -> productos.precio,
+    -> productos.existencia
+    -> from proveedores , productos
+    -> where productos.proveedor_id = proveedores.id;
++------------------+-----------------------+--------------------+---------+------------+
+| nombre           | email                 | nombre             | precio  | existencia |
++------------------+-----------------------+--------------------+---------+------------+
+| General Electric | GeneralE@gmail.com    | NEVERA             |  550.75 |          6 |
+| General Electric | GeneralE@gmail.com    | COCINA             |  320.50 |         12 |
+| General Electric | GeneralE@gmail.com    | LAVADORA           |  800.25 |          3 |
+| General Electric | GeneralE@gmail.com    | SECADORA           |  500.00 |          4 |
+| Whirpool         | Whirpool1@gmail.com   | AIRE ACONDICIONADO |  450.50 |          9 |
+| Whirpool         | Whirpool1@gmail.com   | LAVADORA           |  780.00 |          8 |
+| Whirpool         | Whirpool1@gmail.com   | NEVERA             |  700.00 |          3 |
+| Whirpool         | Whirpool1@gmail.com   | COCINA             |  420.50 |          8 |
+| Condesa          | condesainfo@gmail.com | HORNO ELECTRICO    |  490.50 |          6 |
+| Condesa          | condesainfo@gmail.com | HORNO A GAS        |  300.75 |          3 |
+| Condesa          | condesainfo@gmail.com | MICROONDAS         |  200.75 |          6 |
+| Condesa          | condesainfo@gmail.com | AIRE ACONDICIONADO |  600.00 |          6 |
+| Hyundai          | hyundaicar@gmail.com  | LAVADORA/SECADORA  | 1500.00 |          3 |
+| Hyundai          | hyundaicar@gmail.com  | COCINA ELECTRICA   |  370.00 |         12 |
+| Hyundai          | hyundaicar@gmail.com  | NEVERA             |  450.00 |          8 |
+| Hyundai          | hyundaicar@gmail.com  | MICROONDAS         |  320.00 |         12 |
++------------------+-----------------------+--------------------+---------+------------+
+16 rows in set (0.000 sec)
+
+MariaDB [bd_sebastian_marrero]>

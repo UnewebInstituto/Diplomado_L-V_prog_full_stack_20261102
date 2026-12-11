@@ -1,3 +1,5 @@
+--mysql -u root -p (darle enter)
+--password:(enter)
 --Creación de una base de datos
 CREATE DATABASE BD_ERICKMATOS;
 

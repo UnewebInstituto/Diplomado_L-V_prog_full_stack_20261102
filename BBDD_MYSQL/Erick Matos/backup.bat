@@ -1,0 +1,1 @@
+"c:\xampp\mysql\bin\mysqldump.exe" -u root -p bd_erickmatos > "bd_erickmatos_20261211.sql"

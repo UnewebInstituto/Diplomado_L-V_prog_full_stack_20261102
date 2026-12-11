@@ -1,0 +1,1 @@
+"c:\xampp\mysql\bin\mysql.exe" -u root -p bd_erickmatos_01 < "bd_erickmatos_20261211.sql"

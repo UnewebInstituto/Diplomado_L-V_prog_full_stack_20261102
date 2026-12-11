@@ -1,0 +1,558 @@
+
+Setting environment for using XAMPP for Windows.
+PROFESOR@WIN-41SLOED7TKK c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 43
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use bd_profesor
+Database changed
+MariaDB [bd_profesor]> select * from contactos2;
++----+--------+---------+-----------+------------+--------------+--------------+
+| id | cedula | nombre  | apellido  | telefono   | email        | direccion    |
++----+--------+---------+-----------+------------+--------------+--------------+
+|  1 | V1234  | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V5678  | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V9012  | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V3456  | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM | LA VEGA      |
+|  6 | V2234  | SUSANA  | GASTON    | 4149234567 | SG@GMAIL.COM | SAN LUIS     |
++----+--------+---------+-----------+------------+--------------+--------------+
+5 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> insert into contactos2(cedula,nombre,apellido,
+    -> telefono,email,direccion) values
+    -> ('9012','ANA','VASQUEZ','4146667788','AV@GMAIL.COM','SANTA FE');
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [bd_profesor]> insert into contactos2(cedula,nombre,apellido,
+    -> telefono,email,direccion) values
+    -> ('V9012','ANA','VASQUEZ','4146667788','AV@GMAIL.COM','SANTA FE');
+ERROR 1062 (23000): Duplicate entry 'V9012' for key 'cedula'
+MariaDB [bd_profesor]> insert into contactos2(cedula,nombre,apellido,
+    -> telefono,email,direccion) values
+    -> ('V19012','ANA','VASQUEZ','4146667788','LC@GMAIL.COM','SANTA FE');
+ERROR 1062 (23000): Duplicate entry 'LC@GMAIL.COM' for key 'email'
+MariaDB [bd_profesor]> insert into contactos2(cedula,nombre,apellido,
+    -> telefono,email,direccion) values
+    -> ('V19012','ANA','VASQUEZ','4146667788','AV@GMAIL.COM','SANTA FE');
+ERROR 1062 (23000): Duplicate entry 'AV@GMAIL.COM' for key 'email'
+MariaDB [bd_profesor]> insert into contactos2(cedula,nombre,apellido,
+    -> telefono,email,direccion) values
+    -> ('V19012','ANA','VASQUEZ','4146667788','AVASQUEZ@GMAIL.COM','SANTA FE');
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [bd_profesor]> SELECT * FROM contactos2;
++----+--------+---------+-----------+------------+--------------------+--------------+
+| id | cedula | nombre  | apellido  | telefono   | email              | direccion    |
++----+--------+---------+-----------+------------+--------------------+--------------+
+|  1 | V1234  | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM       | CHACAITO     |
+|  2 | V5678  | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM       | CATIA LA MAR |
+|  3 | V9012  | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM       | GUARENAS     |
+|  4 | V3456  | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM       | LA VEGA      |
+|  6 | V2234  | SUSANA  | GASTON    | 4149234567 | SG@GMAIL.COM       | SAN LUIS     |
+|  7 | 9012   | ANA     | VASQUEZ   | 4146667788 | AV@GMAIL.COM       | SANTA FE     |
+| 11 | V19012 | ANA     | VASQUEZ   | 4146667788 | AVASQUEZ@GMAIL.COM | SANTA FE     |
++----+--------+---------+-----------+------------+--------------------+--------------+
+7 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from contactos2;
++----+--------+---------+-----------+------------+--------------------+--------------+
+| id | cedula | nombre  | apellido  | telefono   | email              | direccion    |
++----+--------+---------+-----------+------------+--------------------+--------------+
+|  1 | V1234  | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM       | CHACAITO     |
+|  2 | V5678  | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM       | CATIA LA MAR |
+|  3 | V9012  | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM       | GUARENAS     |
+|  4 | V3456  | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM       | LA VEGA      |
+|  6 | V2234  | SUSANA  | GASTON    | 4149234567 | SG@GMAIL.COM       | SAN LUIS     |
+|  7 | 9012   | ANA     | VASQUEZ   | 4146667788 | AV@GMAIL.COM       | SANTA FE     |
+| 11 | V19012 | ANA     | VASQUEZ   | 4146667788 | AVASQUEZ@GMAIL.COM | SANTA FE     |
++----+--------+---------+-----------+------------+--------------------+--------------+
+7 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> describe contactos2;
++-----------+--------------+------+-----+---------+----------------+
+| Field     | Type         | Null | Key | Default | Extra          |
++-----------+--------------+------+-----+---------+----------------+
+| id        | int(11)      | NO   | PRI | NULL    | auto_increment |
+| cedula    | varchar(10)  | YES  | UNI | NULL    |                |
+| nombre    | varchar(80)  | YES  |     | NULL    |                |
+| apellido  | varchar(80)  | YES  |     | NULL    |                |
+| telefono  | varchar(40)  | YES  |     | NULL    |                |
+| email     | varchar(120) | YES  | UNI | NULL    |                |
+| direccion | text         | YES  |     | NULL    |                |
++-----------+--------------+------+-----+---------+----------------+
+7 rows in set (0.003 sec)
+
+MariaDB [bd_profesor]> create table contactos3(
+    ->     id integer auto_increment,
+    ->     documento_ced char(1),
+    ->     numero_ced integer,
+    ->     nombre varchar(80),
+    ->     apellido varchar(80),
+    ->     telefono varchar(40),
+    ->     email varchar(120),
+    ->     direccion text,
+    ->     primary key(id),
+    ->     unique(documento_ced,numero_ced),
+    ->     unique(email)
+    -> );
+Query OK, 0 rows affected (0.011 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> use bd_samuel
+Database changed
+MariaDB [bd_samuel]> show tables;
++---------------------+
+| Tables_in_bd_samuel |
++---------------------+
+| contactos           |
+| contactos1          |
+| contactos2          |
+| contactos3          |
++---------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [bd_samuel]> describe contactos3;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| id            | int(11)      | NO   | PRI | NULL    | auto_increment |
+| documento_ced | char(1)      | YES  | MUL | NULL    |                |
+| numero_ced    | int(11)      | YES  |     | NULL    |                |
+| nombre        | varchar(80)  | YES  |     | NULL    |                |
+| apellido      | varchar(80)  | YES  |     | NULL    |                |
+| telefono      | varchar(40)  | YES  |     | NULL    |                |
+| email         | varchar(120) | YES  | UNI | NULL    |                |
+| direccion     | text         | YES  |     | NULL    |                |
++---------------+--------------+------+-----+---------+----------------+
+8 rows in set (0.003 sec)
+
+MariaDB [bd_samuel]> show create table contactos3;
++------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table      | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
++------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| contactos3 | CREATE TABLE `contactos3` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `documento_ced` char(1) DEFAULT NULL,
+  `numero_ced` int(11) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(120) DEFAULT NULL,
+  `direccion` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `documento_ced` (`documento_ced`,`numero_ced`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_samuel]> use bd_profesor
+Database changed
+MariaDB [bd_profesor]> INSERT INTO contactos3(documento_ced, numero_ced,nombre,
+    -> apellido,telefono,email,direccion)
+    -> VALUES
+    -> ('V',1234,'ANA','PEREZ','4141234567','AP@GMAIL.COM','CHACAITO'),
+    -> ('V',5678,'YOLANDA','TORTOZA','4149876543','YT@GMAIL.COM','CATIA LA MAR'),
+    -> ('V',9012,'LIBIA','COLS','4123456789','LC@GMAIL.COM','GUARENAS'),
+    -> ('V',3456,'NELLY','CONTRERAS','4125554433','NC@GMAIL.COM','LA VEGA');
+Query OK, 4 rows affected (0.003 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_profesor]> select * from contactos3;
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+| id | documento_ced | numero_ced | nombre  | apellido  | telefono   | email        | direccion    |
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+|  1 | V             |       1234 | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V             |       5678 | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V             |       9012 | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V             |       3456 | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM | LA VEGA      |
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+4 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> INSERT INTO contactos3(documento_ced, numero_ced,nombre,
+    -> apellido,telefono,email,direccion)
+    -> VALUES
+    -> ('V',1234,'ANA','PEREZ','4141234567','APEREZ@GMAIL.COM','CHACAITO');
+ERROR 1062 (23000): Duplicate entry 'V-1234' for key 'documento_ced'
+MariaDB [bd_profesor]> select * from contactos3; select nombre from contactos3
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+| id | documento_ced | numero_ced | nombre  | apellido  | telefono   | email        | direccion    |
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+|  1 | V             |       1234 | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V             |       5678 | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V             |       9012 | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V             |       3456 | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM | LA VEGA      |
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+4 rows in set (0.000 sec)
+
+    -> select apellido from contactos3; select email from contactos3;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'select apellido from contactos3' at line 2
++--------------+
+| email        |
++--------------+
+| AP@GMAIL.COM |
+| LC@GMAIL.COM |
+| NC@GMAIL.COM |
+| YT@GMAIL.COM |
++--------------+
+4 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> select * from contactos3; select nombre from contactos3
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+| id | documento_ced | numero_ced | nombre  | apellido  | telefono   | email        | direccion    |
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+|  1 | V             |       1234 | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V             |       5678 | YOLANDA | TORTOZA   | 4149876543 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V             |       9012 | LIBIA   | COLS      | 4123456789 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V             |       3456 | NELLY   | CONTRERAS | 4125554433 | NC@GMAIL.COM | LA VEGA      |
++----+---------------+------------+---------+-----------+------------+--------------+--------------+
+4 rows in set (0.000 sec)
+
+    -> ;
++---------+
+| nombre  |
++---------+
+| ANA     |
+| YOLANDA |
+| LIBIA   |
+| NELLY   |
++---------+
+4 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> select apellido from contactos3; select email from contactos3;
++-----------+
+| apellido  |
++-----------+
+| PEREZ     |
+| TORTOZA   |
+| COLS      |
+| CONTRERAS |
++-----------+
+4 rows in set (0.001 sec)
+
++--------------+
+| email        |
++--------------+
+| AP@GMAIL.COM |
+| LC@GMAIL.COM |
+| NC@GMAIL.COM |
+| YT@GMAIL.COM |
++--------------+
+4 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> create table proveedores(
+    ->     id integer auto_increment,
+    ->     nombre varchar(80),
+    ->     direccion text,
+    ->     telefono varchar(40),
+    ->     email varchar(80),
+    ->     primary key(id),
+    ->     unique(email)
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [bd_profesor]> create table productos(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2),
+    ->     primary key(id),
+    ->     foreign key(proveedor_id) references proveedores(id)
+    -> );
+Query OK, 0 rows affected (0.008 sec)
+
+MariaDB [bd_profesor]> show create table proveedores;
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table       | Create Table                                                                                                                                                                                                                                                                                                                                  |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| proveedores | CREATE TABLE `proveedores` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(80) DEFAULT NULL,
+  `direccion` text DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(80) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> show create table productos;
++-----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table     | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                            |
++-----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| productos | CREATE TABLE `productos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `proveedor_id` int(11) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `existencia` int(11) DEFAULT NULL,
+  `precio` decimal(13,2) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `proveedor_id` (`proveedor_id`),
+  CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++-----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [bd_profesor]> INSERT INTO proveedores(nombre, direccion, telefono,   email) values
+    -> ('GENERAL ELECTRIC','AV. LECUNA','+582125432190','info@generalelectric.com'),
+    -> ('WHIRPOOL','AV. FCO. DE MIRANDA','+582129876543', 'info@whirpool.com'),
+    -> ('CONDESA','AV. SAN MARTIN','+582124329078','info@condesa.com'),
+    -> ('HYUNDAI','AV. ROMULO GALLEGOS','+582122345678','info@hyundai.com');
+Query OK, 4 rows affected (0.002 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_profesor]> INSERT INTO productos(proveedor_id, nombre, existencia, precio)
+    -> VALUES
+    -> (1,'NEVERA'            ,6   ,550.75),
+    -> (1,'COCINA'            ,12  ,320.50),
+    -> (1,'LAVADORA'          ,3   ,800.25),
+    -> (1,'SECADORA'          ,4   ,500.00),
+    -> (2,'AIRE ACONDICIONADO',9   ,450.50),
+    -> (2,'LAVADORA'          ,8   ,780.00),
+    -> (2,'NEVERA'            ,3   ,700.00),
+    -> (2,'COCINA'            ,8   ,420.50),
+    -> (3,'HORNO ELECTRICO'   ,6   ,490.50),
+    -> (3,'HORNO A GAS'       ,3   ,300.75),
+    -> (3,'MICRONDAS'         ,6   ,200.75),
+    -> (3,'AIRE ACONDICIONADO',6   ,600.00),
+    -> (4,'LAVADORA/SECADORA' ,3   ,1500.00),
+    -> (4,'COCINA ELECTRICA'  ,12  ,370.00),
+    -> (4,'NEVERA'            ,8   ,450.00),
+    -> (4,'MICRONDAS'         ,12  ,320.00);
+Query OK, 16 rows affected (0.005 sec)
+Records: 16  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * FROM PROVEEDORES;
++----+------------------+---------------------+---------------+--------------------------+
+| id | nombre           | direccion           | telefono      | email                    |
++----+------------------+---------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA          | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. SAN MARTIN      | +582124329078 | info@condesa.com         |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS | +582122345678 | info@hyundai.com         |
++----+------------------+---------------------+---------------+--------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> SELECT * FROM PRODUCTOS;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.50 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+|  9 |            3 | HORNO ELECTRICO    |          6 |  490.50 |
+| 10 |            3 | HORNO A GAS        |          3 |  300.75 |
+| 11 |            3 | MICRONDAS          |          6 |  200.75 |
+| 12 |            3 | AIRE ACONDICIONADO |          6 |  600.00 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICRONDAS          |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+16 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> USE BD_ARNALDO
+Database changed
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]>
+MariaDB [BD_ARNALDO]> describe productos;
++--------------+---------------+------+-----+---------+----------------+
+| Field        | Type          | Null | Key | Default | Extra          |
++--------------+---------------+------+-----+---------+----------------+
+| id           | int(11)       | NO   | PRI | NULL    | auto_increment |
+| proveedor_id | int(11)       | YES  | MUL | NULL    |                |
+| nombre       | varchar(80)   | YES  |     | NULL    |                |
+| exitencia    | int(11)       | YES  |     | NULL    |                |
+| precio       | decimal(13,2) | YES  |     | NULL    |                |
++--------------+---------------+------+-----+---------+----------------+
+5 rows in set (0.002 sec)
+
+MariaDB [BD_ARNALDO]> alter table productos change column exitencia
+    -> existencia integer\c
+MariaDB [BD_ARNALDO]> use bd_profesor
+Database changed
+MariaDB [bd_profesor]> INSERT INTO productos(proveedor_id, nombre, existencia, precio)
+    -> VALUES
+    -> (7,'NEVERA'            ,6   ,550.75);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`bd_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_profesor]> DELETE FROM proveedores WHERE id = 1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_profesor]> UPDATE FROM proveedores set id=11 WHERE id = 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM proveedores set id=11 WHERE id = 1' at line 1
+MariaDB [bd_profesor]> UPDATE proveedores set id=11 WHERE id = 1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from productos;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.50 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+|  9 |            3 | HORNO ELECTRICO    |          6 |  490.50 |
+| 10 |            3 | HORNO A GAS        |          3 |  300.75 |
+| 11 |            3 | MICRONDAS          |          6 |  200.75 |
+| 12 |            3 | AIRE ACONDICIONADO |          6 |  600.00 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICRONDAS          |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+16 rows in set (0.005 sec)
+
+MariaDB [bd_profesor]> select * from proveedores<
+    -> \C
+ERROR: Usage: \C charset_name | charset charset_name
+    -> \c
+MariaDB [bd_profesor]> select * from proveedores;
++----+------------------+---------------------+---------------+--------------------------+
+| id | nombre           | direccion           | telefono      | email                    |
++----+------------------+---------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA          | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. SAN MARTIN      | +582124329078 | info@condesa.com         |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS | +582122345678 | info@hyundai.com         |
++----+------------------+---------------------+---------------+--------------------------+
+4 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> DELETE FROM proveedores where id = 3;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_profesor]> UPDATE proveedores set id = 33 where id = 3;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_profesor]> DELETE FROM productos WHERE proveedor_id = 3;
+Query OK, 4 rows affected (0.002 sec)
+
+MariaDB [bd_profesor]> select * from productos;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.50 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICRONDAS          |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+12 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> UPDATE proveedores set id = 33 where id = 3;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [bd_profesor]> select * from proveedores;
++----+------------------+---------------------+---------------+--------------------------+
+| id | nombre           | direccion           | telefono      | email                    |
++----+------------------+---------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA          | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA | +582129876543 | info@whirpool.com        |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS | +582122345678 | info@hyundai.com         |
+| 33 | CONDESA          | AV. SAN MARTIN      | +582124329078 | info@condesa.com         |
++----+------------------+---------------------+---------------+--------------------------+
+4 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> DELETE FROM proveedores where id = 33
+    -> ;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [bd_profesor]> select * from proveedores;
++----+------------------+---------------------+---------------+--------------------------+
+| id | nombre           | direccion           | telefono      | email                    |
++----+------------------+---------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA          | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA | +582129876543 | info@whirpool.com        |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS | +582122345678 | info@hyundai.com         |
++----+------------------+---------------------+---------------+--------------------------+
+3 rows in set (0.002 sec)
+
+MariaDB [bd_profesor]> select * from productos;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.50 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICRONDAS          |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+12 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> SELECT proveedores.nombre,
+    ->        proveedores.email,
+    ->        productos.nombre,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores, productos
+    ->        where productos.proveedor_id = proveedores.id;
++------------------+--------------------------+--------------------+---------+------------+
+| nombre           | email                    | nombre             | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>

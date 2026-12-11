@@ -1,0 +1,513 @@
+MariaDB [BD_VERONICA]> CREATE table productos(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2)
+    ->     primary key(id),
+    ->     foreign key(proveedor_id) references proveedores(id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '(id),
+    foreign key(proveedor_id) references proveedores(id)
+)' at line 7
+MariaDB [BD_VERONICA]>
+
+
+
+
+
+Setting environment for using XAMPP for Windows.
+PC3@WIN-41SLOED7TKK c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 20
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use BD_VERONICA;
+Database changed
+MariaDB [BD_VERONICA]> show tables;
++-----------------------+
+| Tables_in_bd_veronica |
++-----------------------+
+| contactos             |
+| contactos1            |
+| contactos2            |
++-----------------------+
+3 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> CREATE DATABASE BD_VERONICA_01;
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [BD_VERONICA]> shoe tables
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'shoe tables' at line 1
+MariaDB [BD_VERONICA]> show tables;
++-----------------------+
+| Tables_in_bd_veronica |
++-----------------------+
+| contactos             |
+| contactos1            |
+| contactos2            |
++-----------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [BD_VERONICA]> use BD_VERONICA_01
+Database changed
+MariaDB [BD_VERONICA_01]> SHOW TABLES;
++--------------------------+
+| Tables_in_bd_veronica_01 |
++--------------------------+
+| contactos                |
+| contactos1               |
+| contactos2               |
++--------------------------+
+3 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA_01]> USE BD_VERONICA
+Database changed
+MariaDB [BD_VERONICA]> SHOW TABLES;
++-----------------------+
+| Tables_in_bd_veronica |
++-----------------------+
+| contactos             |
+| contactos1            |
+| contactos2            |
++-----------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [BD_VERONICA]> SHOW CREATE TEBLE contactos2
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'TEBLE contactos2' at line 1
+MariaDB [BD_VERONICA]> SHOW CREATE TABLE contactos2;
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table      | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| contactos2 | CREATE TABLE `contactos2` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `cedula` varchar(10) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(120) DEFAULT NULL,
+  `direccion` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cedula` (`cedula`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> SELECT * FROM contactos2;
++----+-----------+---------+-----------+------------+--------------+--------------+
+| id | cedula    | nombre  | apellido  | telefono   | email        | direccion    |
++----+-----------+---------+-----------+------------+--------------+--------------+
+|  1 | V20448234 | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V20448674 | YOLANDA | TORTOZA   | 4141236751 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V33440234 | LIBIA   | COLS      | 4149646751 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V06812234 | NELLY   | CONTRERAS | 4141837751 | NC@GMAIL.COM | LA VEGA      |
+|  6 | V2044560  | MARIA   | PEREZ     | 4141234567 | MP@GMAIL.COM | LA PAZ       |
++----+-----------+---------+-----------+------------+--------------+--------------+
+5 rows in set (0.001 sec)
+
+MariaDB [BD_VERONICA]> INSERT INTO contactos2(cedula, nombre, apellido, telefono, email, direccion) VALUES
+    -> ('V33440234','TERESA','VALLES','04126658422','TV@GMAIL.COM', 'VALLE')
+    -> ;
+ERROR 1062 (23000): Duplicate entry 'V33440234' for key 'cedula'
+MariaDB [BD_VERONICA]> INSERT INTO contactos2(cedula, nombre, apellido, telefono, email, direccion) VALUES
+    -> ('V33991234','TERESA','VALLES','04126658422','AP@GMAIL.COM', 'VALLE');
+ERROR 1062 (23000): Duplicate entry 'AP@GMAIL.COM' for key 'email'
+MariaDB [BD_VERONICA]> INSERT INTO contactos2(cedula, nombre, apellido, telefono, email, direccion) VALUES
+    -> ('V33991234','TERESA','VALLES','04126658422','TV@GMAIL.COM', 'VALLE');
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [BD_VERONICA]> SELECT * FROM contactos2;
++----+-----------+---------+-----------+-------------+--------------+--------------+
+| id | cedula    | nombre  | apellido  | telefono    | email        | direccion    |
++----+-----------+---------+-----------+-------------+--------------+--------------+
+|  1 | V20448234 | ANA     | PEREZ     | 4141234567  | AP@GMAIL.COM | CHACAITO     |
+|  2 | V20448674 | YOLANDA | TORTOZA   | 4141236751  | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V33440234 | LIBIA   | COLS      | 4149646751  | LC@GMAIL.COM | GUARENAS     |
+|  4 | V06812234 | NELLY   | CONTRERAS | 4141837751  | NC@GMAIL.COM | LA VEGA      |
+|  6 | V2044560  | MARIA   | PEREZ     | 4141234567  | MP@GMAIL.COM | LA PAZ       |
+|  9 | V33991234 | TERESA  | VALLES    | 04126658422 | TV@GMAIL.COM | VALLE        |
++----+-----------+---------+-----------+-------------+--------------+--------------+
+6 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> CREATE TABLE contactos3(
+    ->     id integer auto_increment,
+    ->     documento_cedula char(1),
+    ->     numero_cedula integer,
+    ->     nombre varchar(80),
+    ->     apellido varchar(80),
+    ->     telefono varchar(40),
+    ->     email varchar(120),
+    ->     direccion text,
+    ->     primary key(id),
+    ->     unique(documento_cedula,numero_cedula),
+    ->     unique(email)
+    -> );
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [BD_VERONICA]> INSERT INTO contactos3(documento_cedula, numero_cedula, nombre, apellido, telefono, email, direccion)
+    -> VALUES
+    -> ('V',20448234,'ANA','PEREZ','4141234567','AP@GMAIL.COM', 'CHACAITO'),
+    -> ('V',20448674,'YOLANDA','TORTOZA','4141236751','YT@GMAIL.COM', 'CATIA LA MAR'),
+    -> ('V',33440234,'LIBIA','COLS','4149646751','LC@GMAIL.COM', 'GUARENAS'),
+    -> ('V',06812234,'NELLY','CONTRERAS','4141837751','NC@GMAIL.COM', 'LA VEGA');
+Query OK, 4 rows affected (0.002 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [BD_VERONICA]> select * from contactos3;
++----+------------------+---------------+---------+-----------+------------+--------------+--------------+
+| id | documento_cedula | numero_cedula | nombre  | apellido  | telefono   | email        | direccion    |
++----+------------------+---------------+---------+-----------+------------+--------------+--------------+
+|  1 | V                |      20448234 | ANA     | PEREZ     | 4141234567 | AP@GMAIL.COM | CHACAITO     |
+|  2 | V                |      20448674 | YOLANDA | TORTOZA   | 4141236751 | YT@GMAIL.COM | CATIA LA MAR |
+|  3 | V                |      33440234 | LIBIA   | COLS      | 4149646751 | LC@GMAIL.COM | GUARENAS     |
+|  4 | V                |       6812234 | NELLY   | CONTRERAS | 4141837751 | NC@GMAIL.COM | LA VEGA      |
++----+------------------+---------------+---------+-----------+------------+--------------+--------------+
+4 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> INSERT INTO contactos3(documento_cedula, numero_cedula, nombre, apellido, telefono, email, direccion)
+    -> VALUES
+    -> ('V',20448234,'ANA','PEREZ','4141234567','AP@GMAIL.COM', 'CHACAITO');
+ERROR 1062 (23000): Duplicate entry 'V-20448234' for key 'documento_cedula'
+MariaDB [BD_VERONICA]> CREATE table proveedores(
+    ->     id integer auto_increment,
+    ->     nombre varchar(80),
+    ->     direccion text,
+    ->     telefono varchar(40),
+    ->     email varchar(80),
+    ->     primary key(id),
+    ->     unique(email)
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [BD_VERONICA]>
+MariaDB [BD_VERONICA]> CREATE table productos(
+    ->     id integer auto_increment,
+    ->     proveedores_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2)
+    ->     primary key(id),
+    ->     foreign key(proveedores_id) references proveedores(id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '(id),
+    foreign key(proveedores_id) references proveedores(id)
+)' at line 7
+MariaDB [BD_VERONICA]> CREATE table productos(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2)
+    ->     primary key(id),
+    ->     foreign key(proveedor_id) references proveedores(id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '(id),
+    foreign key(proveedor_id) references proveedores(id)
+)' at line 7
+MariaDB [BD_VERONICA]> CREATE table productos(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2),
+    ->     primary key(id),
+    ->     foreign key(proveedor_id) references proveedores(id)
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [BD_VERONICA]> INSERT into proveedores(nombre, direccion, telefono, email) VALUES
+    -> ('GENERAL ELECTRIC', 'AV. LECUNA', '+582122348756', 'INFO@GENERALELECTRIC.COM'),
+    -> ('WHIRPOOL', 'AV. FCO', '+582122398756', 'INFO@WHIRPOOL.COM'),
+    -> ('CONDESA', 'AV. SAN MARTIN', '+582122123756', 'INFO@CONDESA.COM'),
+    -> ('HYUNDAI', 'AV. ROMULO GALLEGO', '+582122582956', 'INFO@HYUNDAI.COM');
+Query OK, 4 rows affected (0.002 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [BD_VERONICA]> INSERT into productos(proveedor_id, nombre, existencia, precio) VALUES
+    -> (1,'NEVERA',6,550.75),
+    -> (1,'COCINA',12,320.50),
+    -> (1,'LAVADORA',3,800.25),
+    -> (1,'SECADORA',4,500.00),
+    -> (2,'AIRE ACONDICIONADO',9,450.00),
+    -> (2,'LAVADORA',8,780.00),
+    -> (2,'NEVERA',3,700.00),
+    -> (2,'COCINA',8,420.50),
+    -> (3,'HORNIO ELECTRICO',6,490.50),
+    -> (3,'HORNIO A GAS',3,300.75),
+    -> (3,'MICROONDAS',6,200.75),
+    -> (3,'AIRE ACONDICIONADO',6,600.00),
+    -> (4,'LAVADORA/SECADORA',3,1500.00),
+    -> (4,'COCINA ELECTRICA',12,370.00),
+    -> (4,'NEVERA',8,450.00),
+    -> (4,'MICROONDAS',12,320.00);
+Query OK, 16 rows affected (0.007 sec)
+Records: 16  Duplicates: 0  Warnings: 0
+
+MariaDB [BD_VERONICA]> SELECT * FROM PROVEEDORES;
++----+------------------+--------------------+---------------+--------------------------+
+| id | nombre           | direccion          | telefono      | email                    |
++----+------------------+--------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA         | +582122348756 | INFO@GENERALELECTRIC.COM |
+|  2 | WHIRPOOL         | AV. FCO            | +582122398756 | INFO@WHIRPOOL.COM        |
+|  3 | CONDESA          | AV. SAN MARTIN     | +582122123756 | INFO@CONDESA.COM         |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGO | +582122582956 | INFO@HYUNDAI.COM         |
++----+------------------+--------------------+---------------+--------------------------+
+4 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> SELECT * FROM PRODUCTOS;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.00 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+|  9 |            3 | HORNIO ELECTRICO   |          6 |  490.50 |
+| 10 |            3 | HORNIO A GAS       |          3 |  300.75 |
+| 11 |            3 | MICROONDAS         |          6 |  200.75 |
+| 12 |            3 | AIRE ACONDICIONADO |          6 |  600.00 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICROONDAS         |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+16 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> INSERT into productos(proveedor_id, nombre, existencia, precio) VALUES
+    -> (7,'NEVERA',6,550.75);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`bd_veronica`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [BD_VERONICA]> DELETE FROM proveedor WHERE id = 1;
+ERROR 1146 (42S02): Table 'bd_veronica.proveedor' doesn't exist
+MariaDB [BD_VERONICA]> update proveedor set id = 11 where id = 1;
+ERROR 1146 (42S02): Table 'bd_veronica.proveedor' doesn't exist
+MariaDB [BD_VERONICA]> update proveedores set id = 11 where id = 1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_veronica`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [BD_VERONICA]> DELETE FROM proveedores WHERE id = 1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_veronica`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [BD_VERONICA]> select * from productos;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.00 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+|  9 |            3 | HORNIO ELECTRICO   |          6 |  490.50 |
+| 10 |            3 | HORNIO A GAS       |          3 |  300.75 |
+| 11 |            3 | MICROONDAS         |          6 |  200.75 |
+| 12 |            3 | AIRE ACONDICIONADO |          6 |  600.00 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICROONDAS         |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+16 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> select * from proveedores;
++----+------------------+--------------------+---------------+--------------------------+
+| id | nombre           | direccion          | telefono      | email                    |
++----+------------------+--------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA         | +582122348756 | INFO@GENERALELECTRIC.COM |
+|  2 | WHIRPOOL         | AV. FCO            | +582122398756 | INFO@WHIRPOOL.COM        |
+|  3 | CONDESA          | AV. SAN MARTIN     | +582122123756 | INFO@CONDESA.COM         |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGO | +582122582956 | INFO@HYUNDAI.COM         |
++----+------------------+--------------------+---------------+--------------------------+
+4 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> DELETE FROM proveedores WHERE id = 3;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_veronica`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [BD_VERONICA]> update proveedores set id = 33 where id = 3
+    -> ;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_veronica`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [BD_VERONICA]> DELETE FROM productos where proveedor_id = 3;
+Query OK, 4 rows affected (0.002 sec)
+
+MariaDB [BD_VERONICA]> selest * from productos:
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'selest * from productos:' at line 1
+MariaDB [BD_VERONICA]> select * from productos;
++----+--------------+--------------------+------------+---------+
+| id | proveedor_id | nombre             | existencia | precio  |
++----+--------------+--------------------+------------+---------+
+|  1 |            1 | NEVERA             |          6 |  550.75 |
+|  2 |            1 | COCINA             |         12 |  320.50 |
+|  3 |            1 | LAVADORA           |          3 |  800.25 |
+|  4 |            1 | SECADORA           |          4 |  500.00 |
+|  5 |            2 | AIRE ACONDICIONADO |          9 |  450.00 |
+|  6 |            2 | LAVADORA           |          8 |  780.00 |
+|  7 |            2 | NEVERA             |          3 |  700.00 |
+|  8 |            2 | COCINA             |          8 |  420.50 |
+| 13 |            4 | LAVADORA/SECADORA  |          3 | 1500.00 |
+| 14 |            4 | COCINA ELECTRICA   |         12 |  370.00 |
+| 15 |            4 | NEVERA             |          8 |  450.00 |
+| 16 |            4 | MICROONDAS         |         12 |  320.00 |
++----+--------------+--------------------+------------+---------+
+12 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> update proveedores set id = 33 where id = 3;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [BD_VERONICA]> select * from proveedores;
++----+------------------+--------------------+---------------+--------------------------+
+| id | nombre           | direccion          | telefono      | email                    |
++----+------------------+--------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA         | +582122348756 | INFO@GENERALELECTRIC.COM |
+|  2 | WHIRPOOL         | AV. FCO            | +582122398756 | INFO@WHIRPOOL.COM        |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGO | +582122582956 | INFO@HYUNDAI.COM         |
+| 33 | CONDESA          | AV. SAN MARTIN     | +582122123756 | INFO@CONDESA.COM         |
++----+------------------+--------------------+---------------+--------------------------+
+4 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> DELETE FROM proveedores WHERE id = 33;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [BD_VERONICA]> select * from proveedores;
++----+------------------+--------------------+---------------+--------------------------+
+| id | nombre           | direccion          | telefono      | email                    |
++----+------------------+--------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA         | +582122348756 | INFO@GENERALELECTRIC.COM |
+|  2 | WHIRPOOL         | AV. FCO            | +582122398756 | INFO@WHIRPOOL.COM        |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGO | +582122582956 | INFO@HYUNDAI.COM         |
++----+------------------+--------------------+---------------+--------------------------+
+3 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> select proveedores.nombre,
+    ->     proveedores.email,
+    ->     productos.nombre,
+    ->     productos.precio,
+    ->     productos.existencia,
+    ->     from proveedores, producto
+    ->     where productos.proveedor_id = proveedores.id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from proveedores, producto
+    where productos.proveedor_id = proveedores.id' at line 6
+MariaDB [BD_VERONICA]> select proveedores.nombre,
+    ->     proveedores.email,
+    ->     productos.nombre,
+    ->     productos.precio,
+    ->     productos.existencia
+    ->     from proveedores, producto
+    ->     where productos.proveedor_id = proveedores.id;
+ERROR 1146 (42S02): Table 'bd_veronica.producto' doesn't exist
+MariaDB [BD_VERONICA]> select proveedores.nombre,
+    ->     proveedores.email,
+    ->     productos.nombre,
+    ->     productos.precio,
+    ->     productos.existencia
+    ->     from proveedores, productos
+    ->     where productos.proveedor_id = proveedores.id;
++------------------+--------------------------+--------------------+---------+------------+
+| nombre           | email                    | nombre             | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | AIRE ACONDICIONADO |  450.00 |          9 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | MICROONDAS         |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.001 sec)
+
+MariaDB [BD_VERONICA]> select proveedores.nombre,
+    ->     proveedores.email,
+    ->     productos.nombre,
+    ->     productos.precio,
+    ->     productos.existencia
+    ->     from proveedores, productos
+    ->     where productos.proveedor_id = proveedores.id;select proveedores.nombre,
++------------------+--------------------------+--------------------+---------+------------+
+| nombre           | email                    | nombre             | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | AIRE ACONDICIONADO |  450.00 |          9 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | MICROONDAS         |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.000 sec)
+
+    ->     proveedores.email,
+    ->     productos.nombre,
+    ->     productos.precio,
+    ->     productos.existencia
+    ->     from proveedores, productos
+    ->     where productos.proveedor_id = proveedores.id;
++------------------+--------------------------+--------------------+---------+------------+
+| nombre           | email                    | nombre             | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | AIRE ACONDICIONADO |  450.00 |          9 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | MICROONDAS         |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.000 sec)
+
+MariaDB [BD_VERONICA]> select proveedores.nombre,
+    ->     proveedores.email,
+    ->     productos.nombre,
+    ->     productos.precio,
+    ->     productos.existencia
+    ->     from proveedores, productos
+    ->     where productos.proveedor_id = proveedores.id;select proveedores.nombre,
++------------------+--------------------------+--------------------+---------+------------+
+| nombre           | email                    | nombre             | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | INFO@GENERALELECTRIC.COM | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | AIRE ACONDICIONADO |  450.00 |          9 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | INFO@WHIRPOOL.COM        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | INFO@HYUNDAI.COM         | MICROONDAS         |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.000 sec)
+
+    ->     proveedores.email,
+    ->     productos.nombre,
+    ->     productos.precio,
+    ->     productos.existencia
+    ->     from proveedores, productos
+    ->     where productos.proveedor_id = proveedores.id;

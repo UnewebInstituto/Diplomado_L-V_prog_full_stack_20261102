@@ -1,3 +1,6 @@
+-- Entrar 
+mysql -u root -p
+
 --  CREACION DE UNA BASE DE DATOS
 CREATE DATABASE BD_VERONICA;
 
@@ -123,7 +126,7 @@ VALUES
 ('NELLY','CONTRERAS','4141837751','NC@GMAIL.COM', 'LA VEGA');
 
 -- PRUEBA CON CONDICIONES DE ERROR id PRE EXISTENTE
-INSERT INTO contactos1(nombre, apellido, telefono, email, direccion)
+INSERT INTO contactos2(nombre, apellido, telefono, email, direccion)
 VALUES
 (1,'ANA','PEREZ','4141234567','AP@GMAIL.COM', 'CHACAITO');
 

@@ -1,0 +1,21 @@
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'UNIQUE(domento_ced,numero_ced),
+UNIQUE(email)
+
+CREATE TABLE contactos3 (
+id INTEGER auto_increment,
+documento_ced char(1),
+numero_ced INTEGER,
+nombre VARCHAR(80),
+apellido VARCHAR (80),
+telefono VARCHAR(40),
+email VARCHAR(120),
+direccion TEXT,
+PRIMARY KEY (id),
+UNIQUE(documento_ced,numero_ced),
+UNIQUE(email)
+);
+
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'UNIQUE(documento_ced,numero_ced),
+UNIQUE(email)
+)' at line 11
+MariaDB [bd_arnaldo]>
