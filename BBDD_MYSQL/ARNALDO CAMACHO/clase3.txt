@@ -1,0 +1,20 @@
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| CONDESA          | info@condesa.com         | HORNO ELECTRICO    |  490.50 |          6 |
+| CONDESA          | info@condesa.com         | HORNO A GAS        |  300.75 |          3 |
+| CONDESA          | info@condesa.com         | MICRONDAS          |  200.75 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO |  600.00 |          6 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+ineeer join
+

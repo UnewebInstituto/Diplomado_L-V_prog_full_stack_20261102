@@ -1,0 +1,1451 @@
+
+Setting environment for using XAMPP for Windows.
+PROFESOR@WIN-41SLOED7TKK c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 57
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use bd_profesor
+Database changed
+MariaDB [bd_profesor]> -- CONSULTA COMBINADA DE AMBAS TABLAS
+MariaDB [bd_profesor]> SELECT proveedores.nombre,
+    ->        proveedores.email,
+    ->        productos.nombre,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores, productos
+    ->        where productos.proveedor_id = proveedores.id;
++------------------+--------------------------+--------------------+---------+------------+
+| nombre           | email                    | nombre             | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.037 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> create view view_consulta as
+    -> SELECT proveedores.nombre,
+    ->        proveedores.email,
+    ->        productos.nombre,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores, productos
+    ->        where productos.proveedor_id = proveedores.id;
+ERROR 1060 (42S21): Duplicate column name 'nombre'
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> create view view_consulta as
+    -> SELECT proveedores.nombre as proveedor,
+    ->        proveedores.email,
+    ->        productos.nombre as producto,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores, productos
+    ->        where productos.proveedor_id = proveedores.id;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [bd_profesor]> show tables;
++-----------------------+
+| Tables_in_bd_profesor |
++-----------------------+
+| contactos             |
+| contactos1            |
+| contactos2            |
+| contactos3            |
+| productos             |
+| proveedores           |
+| view_consulta         |
++-----------------------+
+7 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> show create view view_consulta;
++---------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+| View          | Create View                                                                                                                                                                                                                                                                                                                                                                               | character_set_client | collation_connection |
++---------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+| view_consulta | CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_consulta` AS select `proveedores`.`nombre` AS `proveedor`,`proveedores`.`email` AS `email`,`productos`.`nombre` AS `producto`,`productos`.`precio` AS `precio`,`productos`.`existencia` AS `existencia` from (`proveedores` join `productos`) where `productos`.`proveedor_id` = `proveedores`.`id` | utf8mb4              | utf8mb4_general_ci   |
++---------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+1 row in set (0.003 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from view_consulta;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> create view view_consulta as
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A, productos as B
+    ->        where B.proveedor_id = A.id;
+ERROR 1050 (42S01): Table 'view_consulta' already exists
+MariaDB [bd_profesor]> drop view view_consulta;
+Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [bd_profesor]> create view view_consulta as
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A, productos as B
+    ->        where B.proveedor_id = A.id;
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [bd_profesor]> select * from view consulta;
+ERROR 1146 (42S02): Table 'bd_profesor.view' doesn't exist
+MariaDB [bd_profesor]> select * from view_consulta;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT proveedores.nombre as proveedor,
+    ->        proveedores.email,
+    ->        productos.nombre as producto,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores
+    ->        inner join productos
+    ->        where productos.proveedor_id on proveedores.id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'on proveedores.id' at line 8
+MariaDB [bd_profesor]> SELECT proveedores.nombre as proveedor,
+    ->        proveedores.email,
+    ->        productos.nombre as producto,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores
+    ->        inner join productos
+    ->        where proveedores.id on productos.proveedor_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'on productos.proveedor_id' at line 8
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT proveedores.nombre as proveedor,
+    ->        proveedores.email,
+    ->        productos.nombre as producto,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores inner join productos
+    ->        on proveedores.id = productos.proveedor_id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT proveedores.nombre as proveedor,
+    ->        proveedores.email,
+    ->        productos.nombre as producto,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores inner join productos
+    ->        on productos.proveedor_id = proveedores.id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>   SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A inner join productos as B
+    ->        on B.proveedor_id = A.id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> create view view_consulta_inner_join as
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A inner join productos as B
+    ->        on B.proveedor_id = A.id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [bd_profesor]> show tables;
++--------------------------+
+| Tables_in_bd_profesor    |
++--------------------------+
+| contactos                |
+| contactos1               |
+| contactos2               |
+| contactos3               |
+| productos                |
+| proveedores              |
+| view_consulta            |
+| view_consulta_inner_join |
++--------------------------+
+8 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta_inner_join;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.003 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from view_consulta_inner_join;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> drop view view_consulta_inner_join;
+Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [bd_profesor]> create view view_consulta_inner_join as
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A inner join productos as B
+    ->        on B.proveedor_id = A.id;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta_inner_join;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.002 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> describe proveedores;
++-----------+-------------+------+-----+---------+----------------+
+| Field     | Type        | Null | Key | Default | Extra          |
++-----------+-------------+------+-----+---------+----------------+
+| id        | int(11)     | NO   | PRI | NULL    | auto_increment |
+| nombre    | varchar(80) | YES  |     | NULL    |                |
+| direccion | text        | YES  |     | NULL    |                |
+| telefono  | varchar(40) | YES  |     | NULL    |                |
+| email     | varchar(80) | YES  | UNI | NULL    |                |
++-----------+-------------+------+-----+---------+----------------+
+5 rows in set (0.013 sec)
+
+MariaDB [bd_profesor]> SELECT * FROM PROVEEDORES;
++----+------------------+---------------------+---------------+--------------------------+
+| id | nombre           | direccion           | telefono      | email                    |
++----+------------------+---------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA          | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA | +582129876543 | info@whirpool.com        |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS | +582122345678 | info@hyundai.com         |
++----+------------------+---------------------+---------------+--------------------------+
+3 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> INSERT INTO proveedores(nombre, direccion, telefono, email)
+    -> VALUES
+    -> ('MABE','AV. PRESIDENTE MEDINA','+582125431212','info@mabe.com'),
+    -> ('LG','AV. VICTORIA','+582126431212','info@lg.com'),
+    -> ('CONDESA','AV. SAN MARTIN','+582124431212','info@condesa.com');
+Query OK, 3 rows affected (0.007 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_profesor]> select * from proveedores;
++----+------------------+-----------------------+---------------+--------------------------+
+| id | nombre           | direccion             | telefono      | email                    |
++----+------------------+-----------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA            | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA   | +582129876543 | info@whirpool.com        |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS   | +582122345678 | info@hyundai.com         |
+| 34 | MABE             | AV. PRESIDENTE MEDINA | +582125431212 | info@mabe.com            |
+| 35 | LG               | AV. VICTORIA          | +582126431212 | info@lg.com              |
+| 36 | CONDESA          | AV. SAN MARTIN        | +582124431212 | info@condesa.com         |
++----+------------------+-----------------------+---------------+--------------------------+
+6 rows in set (0.013 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> use bd_arnaldo;
+Database changed
+MariaDB [bd_arnaldo]> select * from proveedores;
++----+------------------+---------------------+---------------+--------------------------+
+| id | nombre           | direccion           | telefono      | email                    |
++----+------------------+---------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA          | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. SAN MARTIN      | +582124329078 | info@condesa.com         |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS | +582122345678 | info@hyundai.com         |
++----+------------------+---------------------+---------------+--------------------------+
+4 rows in set (0.000 sec)
+
+MariaDB [bd_arnaldo]> use bd_samuel;
+Database changed
+MariaDB [bd_samuel]> select * from proveedores;
++----+------------------+--------------------+--------------+--------------------+
+| id | nombre           | direccion          | telefono     | email              |
++----+------------------+--------------------+--------------+--------------------+
+|  1 | general electric | av.lecuna          | +58212323243 | info@gmail.com     |
+|  2 | whirpool         | av,fco. de miranda | +5820130190  | info@whipool.com   |
+|  3 | condesa          | av.san martin      | +58234782304 | info@condesa       |
+|  4 | hyundai          | av.romulo gallegos | +58298130    | hyuandai@gmail.com |
++----+------------------+--------------------+--------------+--------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [bd_samuel]>
+MariaDB [bd_samuel]>
+MariaDB [bd_samuel]> use bd_profesor
+Database changed
+MariaDB [bd_profesor]> select * from proveedores;
++----+------------------+-----------------------+---------------+--------------------------+
+| id | nombre           | direccion             | telefono      | email                    |
++----+------------------+-----------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA            | +582125432190 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. FCO. DE MIRANDA   | +582129876543 | info@whirpool.com        |
+|  4 | HYUNDAI          | AV. ROMULO GALLEGOS   | +582122345678 | info@hyundai.com         |
+| 34 | MABE             | AV. PRESIDENTE MEDINA | +582125431212 | info@mabe.com            |
+| 35 | LG               | AV. VICTORIA          | +582126431212 | info@lg.com              |
+| 36 | CONDESA          | AV. SAN MARTIN        | +582124431212 | info@condesa.com         |
++----+------------------+-----------------------+---------------+--------------------------+
+6 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A left join productos as B
+    ->        on B.proveedor_id = A.id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| MABE             | info@mabe.com            | NULL               |    NULL |       NULL |
+| LG               | info@lg.com              | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | NULL               |    NULL |       NULL |
++------------------+--------------------------+--------------------+---------+------------+
+15 rows in set (0.002 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> create table proveedores1(
+    ->     id integer auto_increment,
+    ->     nombre varchar(80),
+    ->     direccion text,
+    ->     telefono varchar(40),
+    ->     email varchar(80),
+    ->     primary key(id),
+    ->     unique(email)
+    -> );
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> create table productos1(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     existencia integer,
+    ->     precio numeric(13,2),
+    ->     primary key(id)
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> show tables;
++--------------------------+
+| Tables_in_bd_profesor    |
++--------------------------+
+| contactos                |
+| contactos1               |
+| contactos2               |
+| contactos3               |
+| productos                |
+| productos1               |
+| proveedores              |
+| proveedores1             |
+| view_consulta            |
+| view_consulta_inner_join |
++--------------------------+
+10 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> INSERT INTO proveedores1(nombre, direccion, telefono,   email) values
+    -> ('GENERAL ELECTRIC','AV. LECUNA','+582125432190','info@generalelectric.com'),
+    -> ('WHIRPOOL','AV. FCO. DE MIRANDA','+582129876543', 'info@whirpool.com'),
+    -> ('CONDESA','AV. SAN MARTIN','+582124329078','info@condesa.com'),
+    -> ('HYUNDAI','AV. ROMULO GALLEGOS','+582122345678','info@hyundai.com');
+Query OK, 4 rows affected (0.008 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_profesor]> INSERT INTO proveedores1(nombre, direccion, telefono, email)
+    -> VALUES
+    -> ('MABE','AV. PRESIDENTE MEDINA','+582125431212','info@mabe.com'),
+    -> ('LG','AV. VICTORIA','+582126431212','info@lg.com');
+Query OK, 2 rows affected (0.002 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_profesor]> INSERT INTO productos(proveedor_id, nombre, existencia, precio)
+    -> VALUES
+    -> (1,'NEVERA'            ,6   ,550.75),
+    -> (1,'COCINA'            ,12  ,320.50),
+    -> (1,'LAVADORA'          ,3   ,800.25),
+    -> (1,'SECADORA'          ,4   ,500.00),
+    -> (2,'AIRE ACONDICIONADO',9   ,450.50),
+    -> (2,'LAVADORA'          ,8   ,780.00),
+    -> (2,'NEVERA'            ,3   ,700.00),
+    -> (2,'COCINA'            ,8   ,420.50),
+    -> (3,'HORNO ELECTRICO'   ,6   ,490.50),
+    -> (3,'HORNO A GAS'       ,3   ,300.75),
+    -> (3,'MICRONDAS'         ,6   ,200.75),
+    -> (3,'AIRE ACONDICIONADO',6   ,600.00),
+    -> (4,'LAVADORA/SECADORA' ,3   ,1500.00),
+    -> (4,'COCINA ELECTRICA'  ,12  ,370.00),
+    -> (4,'NEVERA'            ,8   ,450.00),
+    -> (4,'MICRONDAS'         ,12  ,320.00),
+    -> (104,'LAVADORA/SECADORA' ,12   ,1550.00),
+    -> (104,'COCINA ELECTRICA'  ,24  ,470.00),
+    -> (104,'NEVERA'            ,16   ,550.00),
+    -> (104,'MICRONDAS'         ,24  ,370.00);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`bd_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_profesor]> INSERT INTO productos1(proveedor_id, nombre, existencia, precio)
+    -> VALUES
+    -> (1,'NEVERA'            ,6   ,550.75),
+    -> (1,'COCINA'            ,12  ,320.50),
+    -> (1,'LAVADORA'          ,3   ,800.25),
+    -> (1,'SECADORA'          ,4   ,500.00),
+    -> (2,'AIRE ACONDICIONADO',9   ,450.50),
+    -> (2,'LAVADORA'          ,8   ,780.00),
+    -> (2,'NEVERA'            ,3   ,700.00),
+    -> (2,'COCINA'            ,8   ,420.50),
+    -> (3,'HORNO ELECTRICO'   ,6   ,490.50),
+    -> (3,'HORNO A GAS'       ,3   ,300.75),
+    -> (3,'MICRONDAS'         ,6   ,200.75),
+    -> (3,'AIRE ACONDICIONADO',6   ,600.00),
+    -> (4,'LAVADORA/SECADORA' ,3   ,1500.00),
+    -> (4,'COCINA ELECTRICA'  ,12  ,370.00),
+    -> (4,'NEVERA'            ,8   ,450.00),
+    -> (4,'MICRONDAS'         ,12  ,320.00),
+    -> (104,'LAVADORA/SECADORA' ,12   ,1550.00),
+    -> (104,'COCINA ELECTRICA'  ,24  ,470.00),
+    -> (104,'NEVERA'            ,16   ,550.00),
+    -> (104,'MICRONDAS'         ,24  ,370.00);
+Query OK, 20 rows affected (0.002 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_profesor]> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A right join productos1 as B
+    ->        on B.proveedor_id = A.id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| CONDESA          | info@condesa.com         | HORNO ELECTRICO    |  490.50 |          6 |
+| CONDESA          | info@condesa.com         | HORNO A GAS        |  300.75 |          3 |
+| CONDESA          | info@condesa.com         | MICRONDAS          |  200.75 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO |  600.00 |          6 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| NULL             | NULL                     | LAVADORA/SECADORA  | 1550.00 |         12 |
+| NULL             | NULL                     | COCINA ELECTRICA   |  470.00 |         24 |
+| NULL             | NULL                     | NEVERA             |  550.00 |         16 |
+| NULL             | NULL                     | MICRONDAS          |  370.00 |         24 |
++------------------+--------------------------+--------------------+---------+------------+
+20 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>  SHOW TABLES;
++--------------------------+
+| Tables_in_bd_profesor    |
++--------------------------+
+| contactos                |
+| contactos1               |
+| contactos2               |
+| contactos3               |
+| productos                |
+| productos1               |
+| proveedores              |
+| proveedores1             |
+| view_consulta            |
+| view_consulta_inner_join |
++--------------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> CREATE VIEW view_consulta_left_join as
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A left join productos as B
+    ->        on B.proveedor_id = A.id;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [bd_profesor]> CREATE VIEW view_consulta_right_join as
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A right join productos1 as B
+    ->        on B.proveedor_id = A.id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [bd_profesor]> show tables;
++--------------------------+
+| Tables_in_bd_profesor    |
++--------------------------+
+| contactos                |
+| contactos1               |
+| contactos2               |
+| contactos3               |
+| productos                |
+| productos1               |
+| proveedores              |
+| proveedores1             |
+| view_consulta            |
+| view_consulta_inner_join |
+| view_consulta_left_join  |
+| view_consulta_right_join |
++--------------------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta_left_join;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| MABE             | info@mabe.com            | NULL               |    NULL |       NULL |
+| LG               | info@lg.com              | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | NULL               |    NULL |       NULL |
++------------------+--------------------------+--------------------+---------+------------+
+15 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta_right_join;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| CONDESA          | info@condesa.com         | HORNO ELECTRICO    |  490.50 |          6 |
+| CONDESA          | info@condesa.com         | HORNO A GAS        |  300.75 |          3 |
+| CONDESA          | info@condesa.com         | MICRONDAS          |  200.75 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO |  600.00 |          6 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| NULL             | NULL                     | LAVADORA/SECADORA  | 1550.00 |         12 |
+| NULL             | NULL                     | COCINA ELECTRICA   |  470.00 |         24 |
+| NULL             | NULL                     | NEVERA             |  550.00 |         16 |
+| NULL             | NULL                     | MICRONDAS          |  370.00 |         24 |
++------------------+--------------------------+--------------------+---------+------------+
+20 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A left join productos as B
+    ->        on B.proveedor_id = A.id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| MABE             | info@mabe.com            | NULL               |    NULL |       NULL |
+| LG               | info@lg.com              | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | NULL               |    NULL |       NULL |
++------------------+--------------------------+--------------------+---------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> UNION
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A right join productos1 as B
+    ->        on B.proveedor_id = A.id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'UNION
+SELECT A.nombre as proveedor,
+       A.email,
+       B.nombre as produc...' at line 1
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A left join productos as B
+    ->        on B.proveedor_id = A.id
+    -> UNION
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A right join productos1 as B
+    ->        on B.proveedor_id = A.id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| MABE             | info@mabe.com            | NULL               |    NULL |       NULL |
+| LG               | info@lg.com              | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | HORNO ELECTRICO    |  490.50 |          6 |
+| CONDESA          | info@condesa.com         | HORNO A GAS        |  300.75 |          3 |
+| CONDESA          | info@condesa.com         | MICRONDAS          |  200.75 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO |  600.00 |          6 |
+| NULL             | NULL                     | LAVADORA/SECADORA  | 1550.00 |         12 |
+| NULL             | NULL                     | COCINA ELECTRICA   |  470.00 |         24 |
+| NULL             | NULL                     | NEVERA             |  550.00 |         16 |
+| NULL             | NULL                     | MICRONDAS          |  370.00 |         24 |
++------------------+--------------------------+--------------------+---------+------------+
+23 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A left join productos as B
+    ->        on B.proveedor_id = A.id
+    -> UNION
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A right join productos1 as B
+    ->        on B.proveedor_id = A.id;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| MABE             | info@mabe.com            | NULL               |    NULL |       NULL |
+| LG               | info@lg.com              | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | HORNO ELECTRICO    |  490.50 |          6 |
+| CONDESA          | info@condesa.com         | HORNO A GAS        |  300.75 |          3 |
+| CONDESA          | info@condesa.com         | MICRONDAS          |  200.75 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO |  600.00 |          6 |
+| NULL             | NULL                     | LAVADORA/SECADORA  | 1550.00 |         12 |
+| NULL             | NULL                     | COCINA ELECTRICA   |  470.00 |         24 |
+| NULL             | NULL                     | NEVERA             |  550.00 |         16 |
+| NULL             | NULL                     | MICRONDAS          |  370.00 |         24 |
++------------------+--------------------------+--------------------+---------+------------+
+23 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> create view view_consulta_full_join as
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A left join productos as B
+    ->        on B.proveedor_id = A.id
+    -> UNION
+    -> SELECT A.nombre as proveedor,
+    ->        A.email,
+    ->        B.nombre as producto,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A right join productos1 as B
+    ->        on B.proveedor_id = A.id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [bd_profesor]> show tables;
++--------------------------+
+| Tables_in_bd_profesor    |
++--------------------------+
+| contactos                |
+| contactos1               |
+| contactos2               |
+| contactos3               |
+| productos                |
+| productos1               |
+| proveedores              |
+| proveedores1             |
+| view_consulta            |
+| view_consulta_full_join  |
+| view_consulta_inner_join |
+| view_consulta_left_join  |
+| view_consulta_right_join |
++--------------------------+
+13 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta_full_join;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| MABE             | info@mabe.com            | NULL               |    NULL |       NULL |
+| LG               | info@lg.com              | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | HORNO ELECTRICO    |  490.50 |          6 |
+| CONDESA          | info@condesa.com         | HORNO A GAS        |  300.75 |          3 |
+| CONDESA          | info@condesa.com         | MICRONDAS          |  200.75 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO |  600.00 |          6 |
+| NULL             | NULL                     | LAVADORA/SECADORA  | 1550.00 |         12 |
+| NULL             | NULL                     | COCINA ELECTRICA   |  470.00 |         24 |
+| NULL             | NULL                     | NEVERA             |  550.00 |         16 |
+| NULL             | NULL                     | MICRONDAS          |  370.00 |         24 |
++------------------+--------------------------+--------------------+---------+------------+
+23 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from view_consulta_full_join
+    -> where producto is null and proveedor is null;
+Empty set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from view_consulta_full_join
+    -> ;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
+| MABE             | info@mabe.com            | NULL               |    NULL |       NULL |
+| LG               | info@lg.com              | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | NULL               |    NULL |       NULL |
+| CONDESA          | info@condesa.com         | HORNO ELECTRICO    |  490.50 |          6 |
+| CONDESA          | info@condesa.com         | HORNO A GAS        |  300.75 |          3 |
+| CONDESA          | info@condesa.com         | MICRONDAS          |  200.75 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO |  600.00 |          6 |
+| NULL             | NULL                     | LAVADORA/SECADORA  | 1550.00 |         12 |
+| NULL             | NULL                     | COCINA ELECTRICA   |  470.00 |         24 |
+| NULL             | NULL                     | NEVERA             |  550.00 |         16 |
+| NULL             | NULL                     | MICRONDAS          |  370.00 |         24 |
++------------------+--------------------------+--------------------+---------+------------+
+23 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from view_consulta_full_join
+    -> where producto is null or proveedor is null;
++-----------+------------------+-------------------+---------+------------+
+| proveedor | email            | producto          | precio  | existencia |
++-----------+------------------+-------------------+---------+------------+
+| MABE      | info@mabe.com    | NULL              |    NULL |       NULL |
+| LG        | info@lg.com      | NULL              |    NULL |       NULL |
+| CONDESA   | info@condesa.com | NULL              |    NULL |       NULL |
+| NULL      | NULL             | LAVADORA/SECADORA | 1550.00 |         12 |
+| NULL      | NULL             | COCINA ELECTRICA  |  470.00 |         24 |
+| NULL      | NULL             | NEVERA            |  550.00 |         16 |
+| NULL      | NULL             | MICRONDAS         |  370.00 |         24 |
++-----------+------------------+-------------------+---------+------------+
+7 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.004 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from view_consulta WHERE precio >= 500 and precio <= 1000;
++------------------+--------------------------+----------+--------+------------+
+| proveedor        | email                    | producto | precio | existencia |
++------------------+--------------------------+----------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA   | 550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA | 800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA | 780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA   | 700.00 |          3 |
++------------------+--------------------------+----------+--------+------------+
+5 rows in set (0.002 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta WHERE precio between 500 and 1000;
++------------------+--------------------------+----------+--------+------------+
+| proveedor        | email                    | producto | precio | existencia |
++------------------+--------------------------+----------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA   | 550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA | 800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA | 780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA   | 700.00 |          3 |
++------------------+--------------------------+----------+--------+------------+
+5 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta WHERE producto = 'NEVERA' OR producto = 'COCINA' OR producto = 'LAVADORA';
++------------------+--------------------------+----------+--------+------------+
+| proveedor        | email                    | producto | precio | existencia |
++------------------+--------------------------+----------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA   | 550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA   | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA | 800.25 |          3 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA | 780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA   | 700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA   | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | NEVERA   | 450.00 |          8 |
++------------------+--------------------------+----------+--------+------------+
+7 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta WHERE producto IN('NEVERA','COCINA','LAVADORA');
++------------------+--------------------------+----------+--------+------------+
+| proveedor        | email                    | producto | precio | existencia |
++------------------+--------------------------+----------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA   | 550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA   | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA | 800.25 |          3 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA | 780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA   | 700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA   | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | NEVERA   | 450.00 |          8 |
++------------------+--------------------------+----------+--------+------------+
+7 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta WHERE NOT(precio >= 500 and precio <= 1000);
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+7 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta WHERE NOT precio between 500 and 1000;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+7 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> select * from view_consulta WHERE NOT (producto = 'NEVERA' OR producto = 'COCINA' OR producto = 'LAVADORA');
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+5 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select * from view_consulta WHERE producto NOT IN('NEVERA','COCINA','LAVADORA');
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+5 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * FROM view_consulta;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * FROM view_consulta;
++------------------+--------------------------+--------------------+---------+------------+
+| proveedor        | email                    | producto           | precio  | existencia |
++------------------+--------------------------+--------------------+---------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             |  550.75 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             |  320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA           |  800.25 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           |  500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO |  450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           |  780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             |  700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             |  420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | LAVADORA/SECADORA  | 1500.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   |  370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | NEVERA             |  450.00 |          8 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          |  320.00 |         12 |
++------------------+--------------------------+--------------------+---------+------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * from view_consulta where producto = 'NEVERA' XOR precio <= 700;
++------------------+--------------------------+--------------------+--------+------------+
+| proveedor        | email                    | producto           | precio | existencia |
++------------------+--------------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO | 450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   | 370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          | 320.00 |         12 |
++------------------+--------------------------+--------------------+--------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * from view_consulta where producto = 'NEVERA' XOR precio <= 700;
++------------------+--------------------------+--------------------+--------+------------+
+| proveedor        | email                    | producto           | precio | existencia |
++------------------+--------------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO | 450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   | 370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          | 320.00 |         12 |
++------------------+--------------------------+--------------------+--------+------------+
+6 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * from view_consulta where producto = 'NEVERA' XOR precio <= 700;
++------------------+--------------------------+--------------------+--------+------------+
+| proveedor        | email                    | producto           | precio | existencia |
++------------------+--------------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO | 450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   | 370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          | 320.00 |         12 |
++------------------+--------------------------+--------------------+--------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * from view_consulta where producto = 'NEVERA' XOR precio < 800;
++------------------+--------------------------+--------------------+--------+------------+
+| proveedor        | email                    | producto           | precio | existencia |
++------------------+--------------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO | 450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           | 780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   | 370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          | 320.00 |         12 |
++------------------+--------------------------+--------------------+--------+------------+
+7 rows in set (0.000 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * from view_consulta where producto = 'NEVERA' XOR precio < 800;
++------------------+--------------------------+--------------------+--------+------------+
+| proveedor        | email                    | producto           | precio | existencia |
++------------------+--------------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO | 450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA           | 780.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   | 370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          | 320.00 |         12 |
++------------------+--------------------------+--------------------+--------+------------+
+7 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]>
+MariaDB [bd_profesor]> SELECT * from view_consulta where producto = 'NEVERA';
++------------------+--------------------------+----------+--------+------------+
+| proveedor        | email                    | producto | precio | existencia |
++------------------+--------------------------+----------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA   | 550.75 |          6 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA   | 700.00 |          3 |
+| HYUNDAI          | info@hyundai.com         | NEVERA   | 450.00 |          8 |
++------------------+--------------------------+----------+--------+------------+
+3 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> SELECT * from view_consulta where producto = 'NEVERA' XOR precio < 700;
++------------------+--------------------------+--------------------+--------+------------+
+| proveedor        | email                    | producto           | precio | existencia |
++------------------+--------------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA             | 320.50 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           | 500.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AIRE ACONDICIONADO | 450.50 |          9 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             | 700.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | COCINA             | 420.50 |          8 |
+| HYUNDAI          | info@hyundai.com         | COCINA ELECTRICA   | 370.00 |         12 |
+| HYUNDAI          | info@hyundai.com         | MICRONDAS          | 320.00 |         12 |
++------------------+--------------------------+--------------------+--------+------------+
+7 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> select sum(existencia) from view_consulta where producto = 'NEVERA';
++-----------------+
+| sum(existencia) |
++-----------------+
+|              17 |
++-----------------+
+1 row in set (0.001 sec)
+
+MariaDB [bd_profesor]> select min(precio), proveedor from view_consulta where producto = 'NEVERA';
++-------------+------------------+
+| min(precio) | proveedor        |
++-------------+------------------+
+|      450.00 | GENERAL ELECTRIC |
++-------------+------------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_profesor]> select max(precio), proveedor from view_consulta where producto = 'NEVERA';
++-------------+------------------+
+| max(precio) | proveedor        |
++-------------+------------------+
+|      700.00 | GENERAL ELECTRIC |
++-------------+------------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_profesor]> select avg(precio) from view_consulta where producto = 'NEVERA';
++-------------+
+| avg(precio) |
++-------------+
+|  566.916667 |
++-------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_profesor]> select round(avg(precio),2) from view_consulta where producto = 'NEVERA';
++----------------------+
+| round(avg(precio),2) |
++----------------------+
+|               566.92 |
++----------------------+
+1 row in set (0.008 sec)
+
+MariaDB [bd_profesor]> help functions
+You asked for help about help category: "Functions"
+For more information, type 'help <item>', where <item> is one of the following
+categories:
+   Bit Functions
+   Comparison Operators
+   Control Flow Functions
+   Date and Time Functions
+   Dynamic Column Functions
+   Encryption Functions
+   Information Functions
+   JSON Functions
+   Logical Operators
+   Miscellaneous Functions
+   Numeric Functions
+   Spider Functions
+   String Functions
+   Window Functions
+
+MariaDB [bd_profesor]> help Numeric Functions
+You asked for help about help category: "Numeric Functions"
+For more information, type 'help <item>', where <item> is one of the following
+topics:
+   ABS
+   ACOS
+   ASIN
+   ATAN
+   ATAN2
+   Addition Operator (+)
+   CEIL
+   CEILING
+   CONV
+   COS
+   COT
+   CRC32
+   DEGREES
+   DIV
+   Division Operator (/)
+   EXP
+   FLOOR
+   LN
+   LOG
+   LOG10
+   LOG2
+   MOD
+   Modulo Operator (%)
+   Multiplication Operator (*)
+   OCT
+   PI
+   POW
+   POWER
+   RADIANS
+   RAND
+   ROUND
+   SIGN
+   SIN
+   SQRT
+   Subtraction Operator (-)
+   TAN
+   TRUNCATE
+
+MariaDB [bd_profesor]> select pow(2,3);
++----------+
+| pow(2,3) |
++----------+
+|        8 |
++----------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_profesor]> select sqrt(9);
++---------+
+| sqrt(9) |
++---------+
+|       3 |
++---------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_profesor]> select pi();
++----------+
+| pi()     |
++----------+
+| 3.141593 |
++----------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_profesor]> select sin(pi()/2);
++-------------+
+| sin(pi()/2) |
++-------------+
+|           1 |
++-------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_profesor]> SELECT producto from view_consulta;
++--------------------+
+| producto           |
++--------------------+
+| NEVERA             |
+| COCINA             |
+| LAVADORA           |
+| SECADORA           |
+| AIRE ACONDICIONADO |
+| LAVADORA           |
+| NEVERA             |
+| COCINA             |
+| LAVADORA/SECADORA  |
+| COCINA ELECTRICA   |
+| NEVERA             |
+| MICRONDAS          |
++--------------------+
+12 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> SELECT distinct producto from view_consulta;
++--------------------+
+| producto           |
++--------------------+
+| NEVERA             |
+| COCINA             |
+| LAVADORA           |
+| SECADORA           |
+| AIRE ACONDICIONADO |
+| LAVADORA/SECADORA  |
+| COCINA ELECTRICA   |
+| MICRONDAS          |
++--------------------+
+8 rows in set (0.001 sec)
+
+MariaDB [bd_profesor]> SELECT producto from view_consulta GROUP BY producto;
++--------------------+
+| producto           |
++--------------------+
+| AIRE ACONDICIONADO |
+| COCINA             |
+| COCINA ELECTRICA   |
+| LAVADORA           |
+| LAVADORA/SECADORA  |
+| MICRONDAS          |
+| NEVERA             |
+| SECADORA           |
++--------------------+
+8 rows in set (0.007 sec)
+
+MariaDB [bd_profesor]> S

@@ -1,0 +1,57 @@
+MariaDB [bd_samuel]> SELECT proveedores.nombre as proveedor,
+    ->        proveedores.email,
+    ->        productos.nombre as producto,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores inner join productos
+    ->        on productos.proveedor_id = proveedores.id;
++------------------+--------------------+-------------------+----------+------------+
+| proveedor        | email              | producto          | precio   | existencia |
++------------------+--------------------+-------------------+----------+------------+
+| general electric | info@gmail.com     | nevera            |   550.75 |          6 |
+| general electric | info@gmail.com     | cocina            |   320.50 |         12 |
+| general electric | info@gmail.com     | lavadora          |   800.25 |          3 |
+| general electric | info@gmail.com     | secadora          |   500.00 |          4 |
+| whirpool         | info@whipool.com   | aire acondiionado |   450.50 |          9 |
+| whirpool         | info@whipool.com   | lavadora          |   700.00 |          8 |
+| whirpool         | info@whipool.com   | nevera            |   700.00 |          3 |
+| whirpool         | info@whipool.com   | cocina            |   420.50 |          8 |
+| hyundai          | hyuandai@gmail.com | lavadora secadora | 15000.00 |          3 |
+| hyundai          | hyuandai@gmail.com | cocina electrica  |   370.00 |         12 |
+| hyundai          | hyuandai@gmail.com | nevera            |   800.00 |          8 |
++------------------+--------------------+-------------------+----------+------------+
+11 rows in set (0.001 sec)
+
+MariaDB [bd_samuel]> create view view_consulta_inner_join as
+    -> SELECT proveedores.nombre as proveedor,
+    ->        proveedores.email,
+    ->        productos.nombre as producto,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores inner join productos
+    ->        on productos.proveedor_id = proveedores.id;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [bd_samuel]>
+MariaDB [bd_samuel]> show tables;
++--------------------------+
+| Tables_in_bd_samuel      |
++--------------------------+
+| contactos                |
+| contactos1               |
+| contactos2               |
+| contactos3               |
+| productos                |
+| proveedores              |
+| view_consulta_inner_join |
++--------------------------+
+7 rows in set (0.001 sec)
+
+MariaDB [bd_samuel]> select + from view_consulta_inner_join
+    -> select + from _consulta_inner_join;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from view_consulta_inner_join
+select + from _consulta_inner_join' at line 1
+MariaDB [bd_samuel]> select * from view_consulta_inner_join
+    -> select * from view_consulta_inner_join;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'select * from view_consulta_inner_join' at line 2
+MariaDB [bd_samuel]>
