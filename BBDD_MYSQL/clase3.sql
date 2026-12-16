@@ -352,4 +352,8 @@ SELECT distinct producto from view_consulta;
 SELECT producto from view_consulta GROUP BY producto;
 
 
+-- interface gráfica
+-- http://localhost/phpmyadmin/
+
+
 

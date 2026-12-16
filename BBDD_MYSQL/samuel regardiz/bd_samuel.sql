@@ -1,0 +1,614 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 16-12-2026 a las 11:03:55
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `bd_samuel`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `alumnos`
+--
+
+CREATE TABLE `alumnos` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(50) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `alumnos`
+--
+
+INSERT INTO `alumnos` (`id`, `nombre`, `apellido`) VALUES
+(1, 'veronica', 'apolinar'),
+(2, 'samuel', 'regardiz'),
+(3, 'erick', 'matos'),
+(4, 'arnaldo', 'camacho'),
+(5, 'sebastian', 'marreno'),
+(6, NULL, 'yolanda'),
+(7, NULL, 'tortosa\r\n');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `alumnos_asignaturas`
+--
+
+CREATE TABLE `alumnos_asignaturas` (
+  `alumno_id` int(11) NOT NULL,
+  `asignatura_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `alumnos_asignaturas`
+--
+
+INSERT INTO `alumnos_asignaturas` (`alumno_id`, `asignatura_id`) VALUES
+(1, 1),
+(1, 2),
+(2, 4),
+(3, 1),
+(3, 2),
+(3, 3),
+(4, 3),
+(5, 1),
+(5, 4);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `asignaturas`
+--
+
+CREATE TABLE `asignaturas` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(50) DEFAULT NULL,
+  `descripcion` varchar(80) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `asignaturas`
+--
+
+INSERT INTO `asignaturas` (`id`, `nombre`, `descripcion`) VALUES
+(1, 'logica de programacion', NULL),
+(2, 'html', NULL),
+(3, 'javascript', NULL),
+(4, 'bbdd mysql', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `contactos`
+--
+
+CREATE TABLE `contactos` (
+  `nombre` varchar(80) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL,
+  `telfcel` varchar(40) DEFAULT NULL,
+  `email` varchar(120) DEFAULT NULL,
+  `direccion` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `contactos1`
+--
+
+CREATE TABLE `contactos1` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(120) DEFAULT NULL,
+  `direccion` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `contactos1`
+--
+
+INSERT INTO `contactos1` (`id`, `nombre`, `apellido`, `telefono`, `email`, `direccion`) VALUES
+(1, 'ANA', 'PEREZ', '4141234567', 'AP@GMAIL.COM', 'CHACAITO'),
+(2, 'YOLANDA', 'TORTOZA', '4149876543', 'YT@GMAIL.COM', 'CATIA LA MAR'),
+(3, 'LIBIA', 'COLS', '4123456789', 'LC@GMAIL.COM', 'GUARENAS'),
+(4, 'NELLY', 'CONTRERAS', '4125554433', 'NC@GMAIL.COM', 'LA VEGA'),
+(6, 'YOLANDA', 'TORTOZA', '4149876543', 'YT@GMAIL.COM', 'CATIA LA MAR'),
+(7, 'LIBIA', 'COLS', '4123456789', 'LC@GMAIL.COM', 'GUARENAS'),
+(8, 'NELLY', 'CONTRERAS', '4125554433', 'NC@GMAIL.COM', 'LA VEGA'),
+(9, 'ANA', 'PEREZ', '4141234567', 'AP@GMAIL.COM', 'CHACAITO');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `contactos2`
+--
+
+CREATE TABLE `contactos2` (
+  `id` int(11) NOT NULL,
+  `cedula` varchar(10) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(120) DEFAULT NULL,
+  `direccion` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `contactos2`
+--
+
+INSERT INTO `contactos2` (`id`, `cedula`, `nombre`, `apellido`, `telefono`, `email`, `direccion`) VALUES
+(1, 'V1234', 'ANA', 'PEREZ', '4141234567', 'AP@GMAIL.COM', 'CHACAITO'),
+(2, 'V5678', 'YOLANDA', 'TORTOZA', '4149876543', 'YT@GMAIL.COM', 'CATIA LA MAR'),
+(3, 'V9012', 'LIBIA', 'COLS', '4123456789', 'LC@GMAIL.COM', 'GUARENAS'),
+(4, 'V3456', 'NELLY', 'CONTRERAS', '4125554433', 'NC@GMAIL.COM', 'LA VEGA'),
+(6, 'V2234', 'SUSANA', 'GASTON', '4149234567', 'SG@GMAIL.COM', 'SAN LUIS');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `contactos3`
+--
+
+CREATE TABLE `contactos3` (
+  `id` int(11) NOT NULL,
+  `documento_ced` char(1) DEFAULT NULL,
+  `numero_ced` int(11) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `apellido` varchar(80) DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(120) DEFAULT NULL,
+  `direccion` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `contactos3`
+--
+
+INSERT INTO `contactos3` (`id`, `documento_ced`, `numero_ced`, `nombre`, `apellido`, `telefono`, `email`, `direccion`) VALUES
+(1, 'V', 1234, 'ANA', 'PEREZ', '4141234567', 'AP@GMAIL.COM', 'CHACAITO'),
+(2, 'V', 5678, 'YOLANDA', 'TORTOZA', '4149876543', 'YT@GMAIL.COM', 'CATIA LA MAR'),
+(3, 'V', 9012, 'LIBIA', 'COLS', '4123456789', 'LC@GMAIL.COM', 'GUARENAS'),
+(4, 'V', 3456, 'NELLY', 'CONTRERAS', '4125554433', 'NC@GMAIL.COM', 'LA VEGA');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `productos`
+--
+
+CREATE TABLE `productos` (
+  `id` int(11) NOT NULL,
+  `proveedor_id` int(11) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `existencia` int(11) DEFAULT NULL,
+  `precio` decimal(13,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `productos`
+--
+
+INSERT INTO `productos` (`id`, `proveedor_id`, `nombre`, `existencia`, `precio`) VALUES
+(1, 1, 'nevera', 6, 550.75),
+(2, 1, 'cocina', 12, 320.50),
+(3, 1, 'lavadora', 3, 800.25),
+(4, 1, 'secadora', 4, 500.00),
+(5, 2, 'aire acondiionado', 9, 450.50),
+(6, 2, 'lavadora', 8, 700.00),
+(7, 2, 'nevera', 3, 700.00),
+(8, 2, 'cocina', 8, 420.50),
+(12, 4, 'lavadora secadora', 3, 15000.00),
+(13, 4, 'cocina electrica', 12, 370.00),
+(14, 4, 'nevera', 8, 800.00);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `productos1`
+--
+
+CREATE TABLE `productos1` (
+  `id` int(11) NOT NULL,
+  `proveedor_id` int(11) DEFAULT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `existencia` int(11) DEFAULT NULL,
+  `precio` decimal(13,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `productos1`
+--
+
+INSERT INTO `productos1` (`id`, `proveedor_id`, `nombre`, `existencia`, `precio`) VALUES
+(1, 1, 'NEVERA', 6, 550.75),
+(2, 1, 'COCINA', 12, 320.50),
+(3, 1, 'LAVADORA', 3, 800.25),
+(4, 1, 'SECADORA', 4, 500.00),
+(5, 2, 'AIRE ACONDICIONADO', 9, 450.50),
+(6, 2, 'LAVADORA', 8, 780.00),
+(7, 2, 'NEVERA', 3, 700.00),
+(8, 2, 'COCINA', 9, 420.50),
+(9, 3, 'HORNO ELECTRICO', 5, 490.50),
+(10, 3, 'HORNO A GAS', 9, 300.75),
+(11, 3, 'MICRONDAS', 25, 200.75),
+(12, 3, 'AIRE ACONDICIONADO', 6, 600.00),
+(13, 4, 'LAVADORA/SECADORA', 12, 1500.00),
+(14, 4, 'COCINA ELECTRICA', 12, 370.00),
+(15, 4, 'NEVERA', 17, 450.00),
+(16, 4, 'MICRONDAS', 12, 320.00);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `proveedores`
+--
+
+CREATE TABLE `proveedores` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `direccion` text DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(80) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `proveedores`
+--
+
+INSERT INTO `proveedores` (`id`, `nombre`, `direccion`, `telefono`, `email`) VALUES
+(1, 'general electric', 'av.lecuna', '+58212323243', 'info@gmail.com'),
+(2, 'whirpool', 'av,fco. de miranda', '+5820130190', 'info@whipool.com'),
+(3, 'condesa', 'av.san martin', '+58234782304', 'info@condesa'),
+(4, 'hyundai', 'av.romulo gallegos', '+58298130', 'hyuandai@gmail.com'),
+(5, 'MABE', 'AV. PRESIDENTE MEDINA', '+582125431212', 'info@mabe.com'),
+(6, 'LG', 'AV. VICTORIA', '+582126431212', 'info@lg.com'),
+(9, 'GENERAL ELECTRIC', 'AV. LECUNA', '+582125432190', 'info@generalelectric.com'),
+(10, 'WHIRPOOL', 'AV. FCO. DE MIRANDA', '+582129876543', 'info@whirpool.com'),
+(11, 'CONDESA', 'AV. SAN MARTIN', '+582124329078', 'info@condesa.com'),
+(12, 'HYUNDAI', 'AV. ROMULO GALLEGOS', '+582122345678', 'info@hyundai.com');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `proveedores1`
+--
+
+CREATE TABLE `proveedores1` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(80) DEFAULT NULL,
+  `direccion` text DEFAULT NULL,
+  `telefono` varchar(40) DEFAULT NULL,
+  `email` varchar(80) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `view_consulta`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `view_consulta` (
+`proveedor` varchar(80)
+,`email` varchar(80)
+,`producto` varchar(80)
+,`precio` decimal(13,2)
+,`existencia` int(11)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `view_consulta_full_join`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `view_consulta_full_join` (
+`proveedor` varchar(80)
+,`email` varchar(80)
+,`producto` varchar(80)
+,`precio` decimal(13,2)
+,`existencia` int(11)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `view_consulta_inner_join`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `view_consulta_inner_join` (
+`proveedor` varchar(80)
+,`email` varchar(80)
+,`producto` varchar(80)
+,`precio` decimal(13,2)
+,`existencia` int(11)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `view_consulta_left_join`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `view_consulta_left_join` (
+`proveedor` varchar(80)
+,`email` varchar(80)
+,`producto` varchar(80)
+,`precio` decimal(13,2)
+,`existencia` int(11)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `view_consulta_right_join`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `view_consulta_right_join` (
+`proveedor` varchar(80)
+,`email` varchar(80)
+,`producto` varchar(80)
+,`precio` decimal(13,2)
+,`existencia` int(11)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `v_alumnos_asignaturas`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `v_alumnos_asignaturas` (
+`asignatura` varchar(50)
+,`apellido` varchar(80)
+,`nombre` varchar(50)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `v_resumen`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `v_resumen` (
+`proveedor` varchar(80)
+,`total_existencia` decimal(32,0)
+,`max_precio` decimal(13,2)
+,`min_precio` decimal(13,2)
+,`avg_precio` decimal(14,2)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `view_consulta`
+--
+DROP TABLE IF EXISTS `view_consulta`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_consulta`  AS SELECT `proveedores`.`nombre` AS `proveedor`, `proveedores`.`email` AS `email`, `productos`.`nombre` AS `producto`, `productos`.`precio` AS `precio`, `productos`.`existencia` AS `existencia` FROM (`proveedores` join `productos`) WHERE `productos`.`proveedor_id` = `proveedores`.`id` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `view_consulta_full_join`
+--
+DROP TABLE IF EXISTS `view_consulta_full_join`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_consulta_full_join`  AS SELECT `a`.`nombre` AS `proveedor`, `a`.`email` AS `email`, `b`.`nombre` AS `producto`, `b`.`precio` AS `precio`, `b`.`existencia` AS `existencia` FROM (`proveedores` `a` left join `productos` `b` on(`b`.`proveedor_id` = `a`.`id`))union select `a`.`nombre` AS `proveedor`,`a`.`email` AS `email`,`b`.`nombre` AS `producto`,`b`.`precio` AS `precio`,`b`.`existencia` AS `existencia` from (`productos1` `b` left join `proveedores1` `a` on(`b`.`proveedor_id` = `a`.`id`))  ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `view_consulta_inner_join`
+--
+DROP TABLE IF EXISTS `view_consulta_inner_join`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_consulta_inner_join`  AS SELECT `proveedores`.`nombre` AS `proveedor`, `proveedores`.`email` AS `email`, `productos`.`nombre` AS `producto`, `productos`.`precio` AS `precio`, `productos`.`existencia` AS `existencia` FROM (`proveedores` join `productos` on(`productos`.`proveedor_id` = `proveedores`.`id`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `view_consulta_left_join`
+--
+DROP TABLE IF EXISTS `view_consulta_left_join`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_consulta_left_join`  AS SELECT `a`.`nombre` AS `proveedor`, `a`.`email` AS `email`, `b`.`nombre` AS `producto`, `b`.`precio` AS `precio`, `b`.`existencia` AS `existencia` FROM (`proveedores` `a` left join `productos` `b` on(`b`.`proveedor_id` = `a`.`id`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `view_consulta_right_join`
+--
+DROP TABLE IF EXISTS `view_consulta_right_join`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_consulta_right_join`  AS SELECT `a`.`nombre` AS `proveedor`, `a`.`email` AS `email`, `b`.`nombre` AS `producto`, `b`.`precio` AS `precio`, `b`.`existencia` AS `existencia` FROM (`productos1` `b` left join `proveedores1` `a` on(`b`.`proveedor_id` = `a`.`id`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_alumnos_asignaturas`
+--
+DROP TABLE IF EXISTS `v_alumnos_asignaturas`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_alumnos_asignaturas`  AS SELECT `b`.`nombre` AS `asignatura`, `a`.`apellido` AS `apellido`, `a`.`nombre` AS `nombre` FROM ((`alumnos` `a` join `asignaturas` `b`) join `alumnos_asignaturas` `c`) WHERE `c`.`alumno_id` = `a`.`id` AND `c`.`asignatura_id` = `b`.`id` ORDER BY `a`.`apellido` ASC, `a`.`nombre` ASC ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_resumen`
+--
+DROP TABLE IF EXISTS `v_resumen`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_resumen`  AS SELECT `view_consulta`.`proveedor` AS `proveedor`, sum(`view_consulta`.`existencia`) AS `total_existencia`, max(`view_consulta`.`precio`) AS `max_precio`, min(`view_consulta`.`precio`) AS `min_precio`, round(avg(`view_consulta`.`precio`),2) AS `avg_precio` FROM `view_consulta` GROUP BY `view_consulta`.`proveedor` ;
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `alumnos`
+--
+ALTER TABLE `alumnos`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `alumnos_asignaturas`
+--
+ALTER TABLE `alumnos_asignaturas`
+  ADD PRIMARY KEY (`alumno_id`,`asignatura_id`),
+  ADD KEY `asignatura_id` (`asignatura_id`);
+
+--
+-- Indices de la tabla `asignaturas`
+--
+ALTER TABLE `asignaturas`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `contactos1`
+--
+ALTER TABLE `contactos1`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `contactos2`
+--
+ALTER TABLE `contactos2`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `cedula` (`cedula`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indices de la tabla `contactos3`
+--
+ALTER TABLE `contactos3`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `documento_ced` (`documento_ced`,`numero_ced`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indices de la tabla `productos`
+--
+ALTER TABLE `productos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `proveedor_id` (`proveedor_id`);
+
+--
+-- Indices de la tabla `productos1`
+--
+ALTER TABLE `productos1`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `proveedores`
+--
+ALTER TABLE `proveedores`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indices de la tabla `proveedores1`
+--
+ALTER TABLE `proveedores1`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `alumnos`
+--
+ALTER TABLE `alumnos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT de la tabla `asignaturas`
+--
+ALTER TABLE `asignaturas`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `contactos1`
+--
+ALTER TABLE `contactos1`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT de la tabla `contactos2`
+--
+ALTER TABLE `contactos2`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT de la tabla `contactos3`
+--
+ALTER TABLE `contactos3`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `productos`
+--
+ALTER TABLE `productos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT de la tabla `productos1`
+--
+ALTER TABLE `productos1`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+
+--
+-- AUTO_INCREMENT de la tabla `proveedores`
+--
+ALTER TABLE `proveedores`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT de la tabla `proveedores1`
+--
+ALTER TABLE `proveedores1`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `alumnos_asignaturas`
+--
+ALTER TABLE `alumnos_asignaturas`
+  ADD CONSTRAINT `alumnos_asignaturas_ibfk_1` FOREIGN KEY (`alumno_id`) REFERENCES `alumnos` (`id`),
+  ADD CONSTRAINT `alumnos_asignaturas_ibfk_2` FOREIGN KEY (`asignatura_id`) REFERENCES `asignaturas` (`id`);
+
+--
+-- Filtros para la tabla `productos`
+--
+ALTER TABLE `productos`
+  ADD CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

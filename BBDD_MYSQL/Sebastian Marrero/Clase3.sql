@@ -297,3 +297,6 @@ help
 select distinct producto from view_consulta;
 --
 select producto from view_consulta Group by producto;
+
+-- interface gráfica
+-- http://localhost/phpmyadmin/
