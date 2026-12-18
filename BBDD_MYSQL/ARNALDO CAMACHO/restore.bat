@@ -1,1 +1,1 @@
-"c:\xampp\mysql\bin\mysql.exe" -u root -p bd_arnaldo < "bd_ARNALDOCAMACHO_20261214.sql" 
+"c:\xampp\mysql\bin\mysql.exe" -u root -p bd_arnaldo < "bd_ARNALDOCAMACHO_20261216.sql" 

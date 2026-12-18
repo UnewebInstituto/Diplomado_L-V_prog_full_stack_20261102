@@ -1,0 +1,35 @@
+-- COMANDO DE RECUPERACIÓN A 
+-- PARTIR DE GIT HUB
+git clone https://github.com/UnewebInstituto/Diplomado_L-V_prog_full_stack_20261102
+
+--
+
+PS C:\Profesores\HENRY_DUQUE> git clone https://github.com/UnewebInstituto/Diplomado_L-V_prog_full_stack_20261102
+Cloning into 'Diplomado_L-V_prog_full_stack_20261102'...
+remote: Enumerating objects: 759, done.
+remote: Counting objects: 100% (759/759), done.
+remote: Compressing objects: 100% (404/404), done.
+remote: Total 759 (delta 372), reused 689 (delta 302), pack-reused 0 (from 0)
+Receiving objects: 100% (759/759), 37.00 MiB | 5.68 MiB/s, done.
+Resolving deltas: 100% (372/372), done.
+PS C:\Profesores\HENRY_DUQUE> 
+
+
+
+**Catálogo Tienda**
+
+Se requiere realizar el diseño de la base de datos que va a ser utilizada para una aplicación web que servirá como catálogo y posterior tienda virtual para una tienda
+
+Premisas a tomar en cuenta:
+
+* Deben registrarse los productos con datos de nombre, precio, categoría (un producto tiene una sola categoría), descripción. Calificación de usuarios a cada producto (por ejemplo, estrellas, del 1 al 5). Imágenes, un producto puede tener una o muchas imágenes.
+* Pueden registrarse diferentes “Etiquetas” para asociar a los productos y que de esta manera se puedan hacer búsquedas dentro de la aplicación. Un producto puede tener más de una etiqueta
+* Se debe registrar las cantidades disponibles de cada producto para poder mostrarlas en la aplicación. Adicionalmente manejo de cantidades mínimas y máximas del producto para temas de gestión de existencia
+* Registro de usuarios
+* Tomar en cuenta datos básicos usados para un usuario en una aplicación
+* Manejo de roles, cada usuario puede tener uno o más roles, lo que permitirá administrar el acceso a las diferentes funcionalidades de la aplicación
+
+Prompt para Gemini.
+asume el rol de experto en MariaDB, toma el contenido de la siguiente definición de bbdd
+
+Genera los script respectivos para poblar las entidades de la base datos

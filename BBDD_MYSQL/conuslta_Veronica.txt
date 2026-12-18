@@ -1,0 +1,147 @@
+```python
+import csv
+
+rows = [
+    ["cedula", "nombre", "apellido", "direccion", "telefono"],
+    ["V-14.258.963", "José María", "Pérez-González", "Av. Libertador, Edif. Sol, Piso 3, Caracas", "0414-555-1234"],
+    ["18741256", "Sofía", "Núñez", "Calle 5 #12-34, Valencia", "+58 412 8901234"],
+    ["v 20456789 ", "Andrés", "O'Connor", "Urb. El Rosal, Qta. María, Caracas", "(0212) 951.23.45"],
+    ["E-82.345.678-9", "François", "Muñoz", "Av. 4 de Mayo, Porlamar", "416-7778899"],
+    ["V123456", "Camila", "Argüelles", "Carrera 19 con Calle 23, Barquisimeto", "0424 123 45"],
+    ["22.334.455-A", "René", "Peña", "Sector Las Mercedes, Calle París, Caracas", "0414/555/9876 ext 12"],
+    ["J-30123456-7", "Lucía", "D'Angelo", "Av. Bolívar Norte, Maracay", "0212-555-ABCD"],
+    ["  V-9876543", "Íñigo", "Báez", "Calle Los Pinos, Res. Ávila, Mérida", "00584261112233"],
+    ["15 678 901", "Valeria", "Chávez & Co.", "Av. Universidad, Esq. El Chorro, Caracas", "0412.333.44.55"],
+    ["", "María-José", "Rodríguez", "Calle Real, Casa Nro. 8, San Cristóbal", "S/T"]
+]
+
+filename = "datos_prueba_inconsistentes.csv"
+with open(filename, mode="w", newline="", encoding="utf-8-sig") as f:
+    writer = csv.writer(f)
+    writer.writerows(rows)
+
+print(f"Archivo '{filename}' generado con {len(rows) - 1} registros.")
+
+
+```
+
+```text
+Archivo 'datos_prueba_inconsistentes.csv' generado con 10 registros.
+
+
+```
+
+Tu archivo CSV está listo
+
+
+El archivo `datos_prueba_inconsistentes.csv` está codificado en `UTF-8 con BOM` (`utf-8-sig`) para que los caracteres especiales se muestren correctamente tanto en editores de código como en Excel.
+
+### Inconsistencias incluidas en los 10 registros
+
+* **Cédula (`cedula`):**
+* Mezcla de formatos con y sin prefijo (`V-`, `E-`, `J-`, `v ` en minúscula y sin prefijo).
+* Uso inconsistente de separadores (puntos, guiones y espacios en blanco).
+* Longitudes variadas, letras al final (`-A`), espacios al inicio/final y un registro vacío.
+
+
+* **Teléfono (`telefono`):**
+* Prefijos mezclados (`0414`, `+58`, `0058`, sin el `0` inicial).
+* Separadores distintos (guiones, puntos, paréntesis, barras `/` y espacios).
+* Números incompletos, extensión de texto (`ext 12`), caracteres alfabéticos (`ABCD`) y valor no numérico (`S/T`).
+
+
+* **Nombres y apellidos (`nombre`, `apellido`):**
+* Tildes, diéresis (`ü`), `ñ`, `ç`, apóstrofos (`O'Connor`, `D'Angelo`), guiones (`Pérez-González`, `María-José`) y el símbolo `&`.
+
+
+
+Si necesitas cargar este CSV directamente en tu base de datos `bd_profesor_tienda` con un script de limpieza/validación en Python o SQL, dime y lo armamos.
+
+Aquí tienes el comando del paso 2 adaptado a tu ruta en Windows. En MariaDB se recomienda usar **barras inclinadas hacia adelante (`/`)** o **doble barra invertida (`\\`)** para evitar que la barra simple `\` se interprete como carácter de escape:
+
+```sql
+LOAD DATA LOCAL INFILE 'C:/Profesores/HENRY_DUQUE/Diplomado_L-V_prog_full_stack_20261102/BBDD_MYSQL/datos_prueba_inconsistentes.csv'
+INTO TABLE `clientes_raw`
+CHARACTER SET utf8mb4
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 ROWS
+(@cedula, nombre, apellido, direccion, @telefono)
+SET
+  cedula = NULLIF(TRIM(@cedula), ''),
+  telefono = NULLIF(TRIM(@telefono), '');
+
+```
+
+### Notas rápidas para Windows / MariaDB
+
+* **Salto de línea:** Si el CSV fue guardado con saltos de línea de Unix en lugar de Windows y solo te carga una fila o ves caracteres extraños, cambia `LINES TERMINATED BY '\r\n'` por `'\n'`.
+* **Si da error con `LOCAL`:** En caso de que tu servidor/cliente tenga `local_infile` deshabilitado, puedes omitir la palabra `LOCAL` (si tienes permisos de lectura directa en el servidor local) o habilitarlo en la sesión antes de correr la consulta con `SET GLOBAL local_infile = 1;` (o usando el cliente con `--local-infile=1`).
+
+
+
+Considerando que tu hoja de cálculo está en configuración regional **España (`es_ES`)** (que exige **punto y coma `;`** como separador de argumentos) y que tu pestaña de origen se llama **`datos_prueba_inconsistentes`**, aquí tienes las fórmulas corregidas y listas para copiar en la fila 2 de **`datos_limpios`**:
+
+-----
+
+### Columna A (`cedula`) — Celda `datos_limpios!A2`
+
+Estandariza a `LETRA-NÚMEROS`, convierte el prefijo a mayúscula, asigna `V-` si solo hay números y deja vacío si no hay dato:
+
+``` 
+=IF(TRIM(datos_prueba_inconsistentes!A2)=""; ""; IF(REGEXMATCH(TRIM(datos_prueba_inconsistentes!A2); "^[VvEeJjGgPp]"); UPPER(LEFT(TRIM(datos_prueba_inconsistentes!A2); 1)) & "-" & REGEXREPLACE(MID(TRIM(datos_prueba_inconsistentes!A2); 2; LEN(TRIM(datos_prueba_inconsistentes!A2))); "[^0-9]"; ""); "V-" & REGEXREPLACE(TRIM(datos_prueba_inconsistentes!A2); "[^0-9]"; "")))
+
+```
+
+-----
+
+### Columna B (`nombre`) — Celda `datos_limpios!B2`
+
+Elimina caracteres no imprimibles y espacios sobrantes (iniciales, finales y dobles), conservando tildes, `ñ`, diéresis (`ü`), apóstrofos (`'`), guiones (`-`) y `&`:
+
+``` 
+=IF(TRIM(datos_prueba_inconsistentes!B2)=""; ""; TRIM(CLEAN(datos_prueba_inconsistentes!B2)))
+
+```
+
+-----
+
+### Columna C (`apellido`) — Celda `datos_limpios!C2`
+
+Aplica la misma limpieza que en `nombre` sobre la columna `C`:
+
+``` 
+=IF(TRIM(datos_prueba_inconsistentes!C2)=""; ""; TRIM(CLEAN(datos_prueba_inconsistentes!C2)))
+
+```
+
+-----
+
+### Columna D (`direccion`) — Celda `datos_limpios!D2`
+
+Normaliza cualquier secuencia de espacios o saltos de línea a un solo espacio y devuelve vacío si la celda contiene `N/A`, `NA` o está en blanco:
+
+``` 
+=IF(OR(TRIM(datos_prueba_inconsistentes!D2)=""; UPPER(TRIM(datos_prueba_inconsistentes!D2))="N/A"; UPPER(TRIM(datos_prueba_inconsistentes!D2))="NA"); ""; TRIM(REGEXREPLACE(TO_TEXT(datos_prueba_inconsistentes!D2); "\s+"; " ")))
+
+```
+
+-----
+
+### Columna E (`telefono`) — Celda `datos_limpios!E2`
+
+Elimina extensiones (`ext ...`), quita letras y símbolos, normaliza prefijos `0058` / `58` y números de 10 dígitos al formato local de 11 dígitos (`0XXXXXXXXXX`), y deja vacío cualquier valor inválido o incompleto (como `S/T`, `0424 123 45` o `0212-555-ABCD`):
+
+``` 
+=LET(sin_ext; REGEXREPLACE(TO_TEXT(datos_prueba_inconsistentes!E2); "(?i)\s*(ext|extensión|extension)\.?\s*\d+.*$"; ""); digitos; REGEXREPLACE(sin_ext; "[^0-9]"; ""); norm; REGEXREPLACE(digitos; "^(0058|58)([0-9]{10})$"; "0$2"); final; IF(LEN(norm)=10; "0"&norm; norm); IF(REGEXMATCH(final; "^0[0-9]{10}$"); final; ""))
+
+```
+
+-----
+
+### Cómo aplicarlas en tu hoja
+
+1.  Pega cada fórmula en la celda correspondiente de **`datos_limpios!A2:E2`**.
+2.  Selecciona el rango **`A2:E2`** y arrastra el controlador de relleno hacia abajo hasta la fila **11** (`A2:E11`).
+3.  Cuando verifiques los resultados, selecciona **`A2:E11`**, copia (`Ctrl + C`) y pega solo valores (`Ctrl + Shift + V`) para desconectar las fórmulas de la pestaña de origen.
